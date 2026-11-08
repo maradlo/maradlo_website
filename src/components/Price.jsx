@@ -1,362 +1,185 @@
-import React, { useEffect } from "react";
-import { Button } from "./ui/button";
-import { Link } from "react-scroll";
-import {
-  Check,
-  ArrowRight,
-  Calculator,
-  Handshake,
-  FileText,
-  CreditCard,
-  Star,
-} from "lucide-react";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import React from "react";
+import { ArrowRight, Check } from "lucide-react";
+import SectionHeader from "./ui/section-header";
+import { buttonVariants } from "./ui/button";
+import { cn, sk } from "../lib/utils";
 
-const Price = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-    });
-  }, []);
+const NB = " ";
 
-  const packages = [
-    {
-      name: "Základný balík",
-      description: "Ideálny pre menšie projekty a startupy",
-      features: [
-        "Webová aplikácia (do 5 stránok)",
-        "Responzívny dizajn",
-        "Základná SEO optimalizácia",
-        "Kontaktný formulár",
-        "30 dní bezplatnej podpory",
-      ],
-      priceRange: "2 000 - 5 000",
-      timeframe: "2-4 týždne",
-    },
-    {
-      name: "Profesionálny balík",
-      description: "Pre stredné firmy s komplexnejšími potrebami",
-      features: [
-        "Komplexná webová aplikácia",
-        "Administračný panel",
-        "Databázové riešenia",
-        "API integrácie",
-        "90 dní bezplatnej podpory",
-        "Školenie používateľov",
-      ],
-      priceRange: "5 000 - 15 000",
-      timeframe: "4-8 týždňov",
-      popular: true,
-    },
-    {
-      name: "Enterprise balík",
-      description: "Komplexné riešenia pre veľké organizácie",
-      features: [
-        "Škálovateľná platforma",
-        "Pokročilé bezpečnostné funkcie",
-        "Vlastné API a integrácie",
-        "Cloud infraštruktúra",
-        "6 mesiacov bezplatnej podpory",
-        "Dedikovaný project manager",
-      ],
-      priceRange: "15 000+",
-      timeframe: "8-16 týždňov",
-    },
-  ];
+const packages = [
+  {
+    name: "Základný balík",
+    description: "Pre menšie projekty a startupy",
+    price: `2${NB}000 – 5${NB}000${NB}€`,
+    timeframe: `2–4${NB}týždne`,
+    features: [
+      "Webová aplikácia (do 5 stránok)",
+      "Responzívny dizajn",
+      "Základná SEO optimalizácia",
+      "Kontaktný formulár",
+      "30 dní bezplatnej podpory",
+    ],
+  },
+  {
+    name: "Profesionálny balík",
+    description: "Pre stredné firmy s komplexnejšími potrebami",
+    price: `5${NB}000 – 15${NB}000${NB}€`,
+    timeframe: `4–8${NB}týždňov`,
+    recommended: true,
+    features: [
+      "Komplexná webová aplikácia",
+      "Administračný panel",
+      "Databázové riešenia",
+      "API integrácie",
+      "90 dní bezplatnej podpory",
+      "Školenie používateľov",
+    ],
+  },
+  {
+    name: "Enterprise balík",
+    description: "Komplexné riešenia pre veľké organizácie",
+    price: `od 15${NB}000${NB}€`,
+    timeframe: `8–16${NB}týždňov`,
+    features: [
+      "Škálovateľná platforma",
+      "Pokročilé bezpečnostné funkcie",
+      "Vlastné API a integrácie",
+      "Cloudová infraštruktúra",
+      "6 mesiacov bezplatnej podpory",
+      "Dedikovaný projektový manažér",
+    ],
+  },
+];
 
-  const process = [
-    {
-      icon: Calculator,
-      title: "Bezplatná konzultácia",
-      description: "Analyzujeme vaše potreby a navrhneme optimálne riešenie",
-    },
-    {
-      icon: FileText,
-      title: "Detailná ponuka",
-      description: "Pripravíme transparentnú cenovú ponuku s presným rozpočtom",
-    },
-    {
-      icon: Handshake,
-      title: "Začiatok spolupráce",
-      description: "Po odsúhlasení ponuky začneme s realizáciou projektu",
-    },
-  ];
+const process = [
+  {
+    title: "Bezplatná konzultácia",
+    description: "Prejdeme vaše potreby a navrhneme vhodné riešenie",
+  },
+  {
+    title: "Detailná ponuka",
+    description: "Pripravíme transparentnú cenovú ponuku s presným rozpočtom",
+  },
+  {
+    title: "Začiatok spolupráce",
+    description: "Po odsúhlasení ponuky sa pustíme do realizácie",
+  },
+];
 
-  const FloatingCard = ({ children, className = "", delay = "0s" }) => (
-    <div
-      className={`absolute bg-white/90 backdrop-blur-sm rounded-xl shadow-xl border border-white/20 ${className}`}
-      style={{
-        animation: `float 6s ease-in-out infinite`,
-        animationDelay: delay,
-      }}
-    >
-      {children}
-    </div>
-  );
+const included = [
+  "Detailná analýza požiadaviek",
+  "Dizajn UI/UX",
+  "Kvalitný, testovaný kód",
+  "Responzívne riešenie",
+  "SEO optimalizácia",
+  "Bezpečnostné opatrenia",
+  "Dokumentácia projektu",
+  "Základná podpora po spustení",
+];
 
-  const PricingCalculator = () => (
-    <div className="p-4 w-72">
-      <div className="flex items-center gap-2 mb-4">
-        <Calculator className="w-5 h-5 text-[#2968A3]" />
-        <span className="font-semibold text-gray-800">Cenová kalkulačka</span>
-      </div>
-      <div className="space-y-3">
-        <div className="flex justify-between">
-          <span className="text-sm text-gray-600">Vývoj</span>
-          <span className="text-sm font-bold">€8,000</span>
-        </div>
-        <div className="flex justify-between">
-          <span className="text-sm text-gray-600">Dizajn</span>
-          <span className="text-sm font-bold">€2,000</span>
-        </div>
-        <div className="flex justify-between">
-          <span className="text-sm text-gray-600">Testovanie</span>
-          <span className="text-sm font-bold">€1,500</span>
-        </div>
-        <div className="border-t pt-2 flex justify-between">
-          <span className="font-bold text-gray-800">Spolu</span>
-          <span className="font-bold text-[#2968A3]">€11,500</span>
-        </div>
-      </div>
-    </div>
-  );
+const Price = () => (
+  <section id="price" className="section-space border-t border-line">
+    <div className="page-shell">
+      <SectionHeader
+        eyebrow="Cena"
+        title="Koľko stojí aplikácia na mieru"
+        intro="Tri orientačné balíky podľa rozsahu projektu. Finálna cena závisí od vašich požiadaviek a presnú sumu dostanete v ponuke po bezplatnej konzultácii."
+      />
 
-  const TestimonialCard = () => (
-    <div className="p-4 w-80">
-      <div className="flex items-center gap-2 mb-3">
-        <div className="flex text-yellow-400">
-          {[...Array(5)].map((_, i) => (
-            <Star key={i} className="w-4 h-4 fill-current" />
-          ))}
-        </div>
-      </div>
-      <p className="text-sm text-gray-700 mb-3">
-        Maradlo pre nás vytvorilo fantastickú webovú stránku, ktorá nám pomohla
-        získať nových klientov. Profesionálny prístup a kvalita.
-      </p>
-      <div className="flex items-center gap-2">
-        <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full"></div>
-        <div>
-          <div className="text-sm font-bold text-gray-800">Lukáš S.</div>
-          <div className="text-xs text-gray-600">Progressbarber.sk</div>
-        </div>
-      </div>
-    </div>
-  );
-
-  return (
-    <section className="relative py-24 overflow-hidden">
-      {/* Background - white for contrast */}
-      <div className="absolute inset-0 bg-white"></div>
-
-      {/* Geometric Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-to-r from-blue-400/5 to-indigo-400/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-gradient-to-r from-sky-400/5 to-teal-400/5 rounded-full blur-3xl"></div>
-      </div>
-
-      {/* Grid Pattern */}
-      <div className="absolute inset-0 opacity-10">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
-            linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px)
-          `,
-            backgroundSize: "50px 50px",
-          }}
-        />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center rounded-full px-4 py-2 bg-gradient-to-r from-sky-50 to-teal-50 border border-sky-200/50 text-[#2968A3] text-sm font-medium mb-6">
-            <CreditCard className="w-4 h-4 mr-2" />
-            Cenníky služieb
-          </div>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-[1.3]">
-            Transparentné
-            <span className="block bg-gradient-to-r from-[#2968A3] via-sky-500 to-teal-500 bg-clip-text text-transparent leading-[1.3]">
-              ceny na mieru
-            </span>
-          </h2>
-          <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-[1.3]">
-            Transparentné cenové balíky prispôsobené rôznym typom projektov.
-            Všetky ceny sú orientačné a finálna cena závisí od konkrétnych
-            požiadaviek.
-          </p>
-        </div>
-
-        {/* Pricing Cards with Floating Elements */}
-        <div className="relative mb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {packages.map((pkg, index) => (
-              <div
-                key={index}
-                className={`relative bg-white rounded-2xl border-2 p-8 ${
-                  pkg.popular
-                    ? "border-primary shadow-xl scale-105"
-                    : "border-white/20 shadow-lg hover:shadow-xl"
-                } transition-all duration-300`}
-                data-aos="fade-up"
-                data-aos-delay={index * 100}
-              >
-                {pkg.popular && (
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <span className="bg-gradient-to-r from-[#2968A3] to-sky-500 text-white px-4 py-2 rounded-full text-sm font-semibold">
-                      Najpopulárnejší
-                    </span>
-                  </div>
-                )}
-
-                <div className="text-center mb-8">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                    {pkg.name}
-                  </h3>
-                  <p className="text-gray-600 mb-6">{pkg.description}</p>
-                  <div className="mb-4">
-                    <span className="text-4xl font-bold text-gray-900">
-                      {pkg.priceRange}
-                    </span>
-                    <span className="text-gray-600 ml-2">€</span>
-                  </div>
-                  <div className="text-sm text-gray-500">
-                    Doba realizácie: {pkg.timeframe}
-                  </div>
-                </div>
-
-                <ul className="space-y-4 mb-8">
-                  {pkg.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-start gap-3">
-                      <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link to="contact" spy={true} smooth={true} duration={700}>
-                  <Button
-                    className={`w-full ${
-                      pkg.popular
-                        ? "bg-primary hover:bg-primary/90 text-white"
-                        : "bg-gray-100 hover:bg-gray-200 text-gray-900"
-                    } font-semibold py-3`}
-                  >
-                    Získať ponuku
-                  </Button>
-                </Link>
-              </div>
-            ))}
-          </div>
-
-          {/* Floating element - positioned in right margin area, below the cards */}
-          <FloatingCard
-            className="-bottom-48 -right-32 hidden 2xl:block z-10"
-            delay="1s"
+      <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-3 lg:gap-8 xl:gap-12">
+        {packages.map((pkg) => (
+          <article
+            key={pkg.name}
+            className={cn(
+              "flex min-w-0 flex-col border-t-2 pt-6",
+              pkg.recommended ? "border-brand" : "border-line"
+            )}
           >
-            <PricingCalculator />
-          </FloatingCard>
-
-          {/* Floating element - positioned in left margin area, same level as right card */}
-          <FloatingCard
-            className="-bottom-48 -left-32 hidden 2xl:block z-10"
-            delay="4s"
-          >
-            <TestimonialCard />
-          </FloatingCard>
-        </div>
-
-        {/* Process */}
-        <div className="bg-gradient-to-br from-white to-blue-50 rounded-3xl p-12 border border-gray-100 shadow-card mb-16">
-          <div className="text-center mb-12">
-            <h3 className="font-display text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Ako{" "}
-              <span className="bg-gradient-to-r from-[#2968A3] via-sky-500 to-teal-500 bg-clip-text text-transparent">
-                postupujeme
-              </span>
-            </h3>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Náš proces je navrhnutý tak, aby ste mali plnú kontrolu nad
-              rozpočtom a harmonogramom.
+            <p className="mb-4 min-h-[20px] text-sm font-medium text-brand" aria-hidden={!pkg.recommended}>
+              {pkg.recommended ? "Odporúčame" : null}
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {process.map((step, index) => (
-              <div
-                key={index}
-                className="relative text-center group"
-                data-aos="fade-up"
-                data-aos-delay={index * 150}
-              >
-                <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-card group-hover:shadow-card-hover transition-all duration-300">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-[#2968A3] to-sky-500 rounded-2xl mb-6 group-hover:scale-110 transition-transform">
-                    <step.icon className="w-8 h-8 text-white" />
-                  </div>
-                  <h4 className="text-xl font-bold text-gray-900 mb-3">
-                    {step.title}
-                  </h4>
-                  <p className="text-gray-600 leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
+            <div className="grid gap-6 sm:grid-cols-2 sm:items-end lg:block">
+              <div>
+                <h3 className="text-[24px] font-medium leading-tight tracking-[-0.02em] text-ink">{pkg.name}</h3>
+                <p className="mt-3 text-[15px] leading-6 text-ink-2 lg:min-h-[48px]">{pkg.description}</p>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Included Services */}
-        <div className="bg-gradient-subtle rounded-3xl p-12">
-          <div className="max-w-4xl mx-auto">
-            <h3 className="font-display text-3xl md:text-4xl font-bold text-gray-900 mb-8 text-center">
-              Čo je vždy zahrnuté v cene
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {[
-                "Detailná analýza požiadaviek",
-                "Profesionálny dizajn UI/UX",
-                "Kvalitný, testovaný kód",
-                "Responzívne riešenie",
-                "SEO optimalizácia",
-                "Bezpečnostné opatrenia",
-                "Dokumentácia projektu",
-                "Základná podpora po spustení",
-              ].map((item, index) => (
-                <div key={index} className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-gray-700 font-medium">{item}</span>
-                </div>
-              ))}
+              <div className="lg:mt-8">
+                <p className="tabular whitespace-nowrap text-[28px] font-medium leading-tight tracking-[-0.03em] text-ink sm:text-[32px] lg:text-[28px] xl:text-[32px]">
+                  {pkg.price}
+                </p>
+                <p className="mt-3 text-sm text-ink-3">Realizácia {pkg.timeframe}</p>
+              </div>
             </div>
-          </div>
-        </div>
 
-        {/* CTA */}
-        <div className="text-center mt-16" data-aos="fade-up">
-          <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-            Potrebujete individuálnu ponuku?
-          </h3>
-          <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-            Každý projekt je jedinečný. Kontaktujte nás pre bezplatnú
-            konzultáciu a personalizovanú ponuku.
-          </p>
-          <Link to="contact" spy={true} smooth={true} duration={700}>
-            <Button
-              size="lg"
-              className="bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-4 text-lg group"
-            >
-              Bezplatná konzultácia
-              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </Link>
-        </div>
+            <ul className="mt-8 grid gap-x-8 gap-y-3 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-1">
+              {pkg.features.map((feature) => (
+                <li key={feature} className="flex gap-3 text-[15px] leading-6 text-ink-2">
+                  <Check size={16} strokeWidth={1.5} className="mt-1 shrink-0 text-ink-3" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-auto pt-8">
+              <a
+                href="#contact"
+                className={cn(buttonVariants({ variant: pkg.recommended ? "primary" : "secondary" }), "w-full")}
+              >
+                Získať ponuku
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
 
-    </section>
-  );
-};
+      <div className="mt-20 grid gap-8 lg:mt-28 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-4">
+          <h3 className="text-[32px] font-medium leading-tight tracking-[-0.02em] text-ink">Ako postupujeme</h3>
+          <p className="mt-3 max-w-[30rem] text-[17px] leading-[1.65] text-ink-2">
+            {sk("Postup je nastavený tak, aby ste mali plnú kontrolu nad rozpočtom aj harmonogramom")}
+          </p>
+        </div>
+        <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-3 lg:col-span-8">
+          {process.map((step, index) => (
+            <li key={step.title} className="border-t border-line pt-6">
+              <span className="font-mono text-[13px] text-brand" aria-hidden="true">
+                0{index + 1}
+              </span>
+              <h4 className="mt-4 text-lg font-medium text-ink">{step.title}</h4>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{sk(step.description)}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="mt-12 border-y border-line bg-surface px-6 py-8 sm:px-8 sm:py-10 lg:mt-16 lg:grid lg:grid-cols-12 lg:gap-12 lg:p-12">
+        <h3 className="max-w-[18rem] font-display text-[36px] leading-[1.15] tracking-[-0.01em] text-ink lg:col-span-4">
+          {sk("Čo je vždy zahrnuté v cene")}
+        </h3>
+        <ul className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:col-span-8 lg:mt-0">
+          {included.map((item) => (
+            <li key={item} className="flex gap-3 text-[16px] leading-6 text-ink">
+              <Check size={18} strokeWidth={1.5} className="mt-1 shrink-0 text-ink-2" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-12 flex flex-col gap-8 lg:mt-16 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        <div className="max-w-[40rem]">
+          <h3 className="font-display text-[36px] leading-[1.15] tracking-[-0.01em] text-ink sm:text-[40px]">Potrebujete individuálnu ponuku?</h3>
+          <p className="mt-3 max-w-xl text-[17px] leading-[1.65] text-ink-2">
+            {sk("Každý projekt je jedinečný. Ozvite sa a pripravíme vám ponuku na mieru.")}
+          </p>
+        </div>
+        <a href="#contact" className={cn(buttonVariants({ size: "lg" }), "shrink-0 self-start lg:self-auto")}>
+          Bezplatná konzultácia
+          <ArrowRight size={18} strokeWidth={1.5} />
+        </a>
+      </div>
+    </div>
+  </section>
+);
 
 export default Price;

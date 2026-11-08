@@ -1,316 +1,105 @@
-import React, { useEffect } from "react";
-import {
-  Globe,
-  Smartphone,
-  Code,
-  Database,
-  Cloud,
-  Zap,
-  ArrowRight,
-  Code2,
-  Layers,
-  Cpu,
-} from "lucide-react";
-import { Button } from "./ui/button";
-import { Link } from "react-scroll";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import React from "react";
+import { ArrowRight } from "lucide-react";
+import SectionHeader from "./ui/section-header";
+import { buttonVariants } from "./ui/button";
+import { cn, sk } from "../lib/utils";
 
-const WhyUs = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-    });
-  }, []);
+const services = [
+  {
+    title: "Webové aplikácie",
+    description: "Moderné, responzívne webové aplikácie postavené na súčasných technológiách",
+    stack: ["React", "Vue", "Tailwind", "shadcn/ui"],
+  },
+  {
+    title: "Mobilné aplikácie",
+    description: "Natívne aj multiplatformové mobilné aplikácie pre iOS a Android",
+    stack: ["React Native", "Flutter", "Swift", "Kotlin"],
+  },
+  {
+    title: "Backend systémy",
+    description: "Škálovateľné backendy s dôrazom na výkon a bezpečnosť",
+    stack: ["Node.js", "Python", "PostgreSQL", "MongoDB"],
+  },
+  {
+    title: "Cloud riešenia",
+    description: "Nasadenie a správa aplikácií v cloudovej infraštruktúre",
+    stack: ["AWS", "Azure", "Google Cloud", "Docker"],
+  },
+  {
+    title: "API integrácie",
+    description: "Prepojenie s externými službami a návrh vlastných API",
+    stack: ["REST", "GraphQL", "Webhooky", "Mikroslužby"],
+  },
+  {
+    title: "Automatizácia",
+    description: "Automatizácia firemných procesov a vývojového workflow",
+    stack: ["CI/CD", "Testovanie", "Monitoring"],
+  },
+];
 
-  const FloatingCard = ({ children, className = "", delay = "0s" }) => (
-    <div
-      className={`absolute bg-white/90 backdrop-blur-sm rounded-xl shadow-xl border border-white/20 ${className}`}
-      style={{
-        animation: `float 6s ease-in-out infinite`,
-        animationDelay: delay,
-      }}
-    >
-      {children}
-    </div>
-  );
+const steps = [
+  { title: "Konzultácia", description: "Analýza požiadaviek a návrh riešenia" },
+  { title: "Návrh", description: "Prototyp a technická špecifikácia" },
+  { title: "Vývoj", description: "Implementácia s pravidelným reportingom pokroku" },
+  { title: "Nasadenie", description: "Testovanie, optimalizácia a spustenie do produkcie" },
+];
 
-  const services = [
-    {
-      icon: Globe,
-      title: "Webové aplikácie",
-      description:
-        "Moderné, responzívne webové aplikácie postavené na najnovších technológiách.",
-      technologies: ["React", "Vue", "Tailwind", "Shadcn"],
-      gradient: "from-blue-500 to-indigo-600",
-    },
-    {
-      icon: Smartphone,
-      title: "Mobilné aplikácie",
-      description:
-        "Natívne a cross-platform mobilné aplikácie pre platformy iOS a Android.",
-      technologies: ["React Native", "Flutter", "Swift", "Kotlin"],
-      gradient: "from-green-500 to-emerald-600",
-    },
-    {
-      icon: Database,
-      title: "Backend systémy",
-      description:
-        "Škálovateľné backend riešenia s dôrazom na výkon a bezpečnosť.",
-      technologies: ["Node", "Python", "PostgreSQL", "MongoDB"],
-      gradient: "from-sky-500 to-blue-600",
-    },
-    {
-      icon: Cloud,
-      title: "Cloud riešenia",
-      description:
-        "Nasadenie a správa aplikácií v cloudových infraštruktúrach.",
-      technologies: ["AWS", "Azure", "Google Cloud", "Docker"],
-      gradient: "from-orange-500 to-red-600",
-    },
-    {
-      icon: Code,
-      title: "API integrácie",
-      description:
-        "Integrácia s externými službami a vytvorenie vlastných API riešení.",
-      technologies: ["REST", "GraphQL", "Webhooks", "Microservices"],
-      gradient: "from-teal-500 to-sky-600",
-    },
-    {
-      icon: Zap,
-      title: "Automatizácia",
-      description: "Automatizácia business procesov a workflow optimalizácia.",
-      technologies: ["CI/CD", "Automation", "Testing", "Monitoring"],
-      gradient: "from-yellow-500 to-orange-600",
-    },
-  ];
+const WhyUs = () => (
+  <section id="why-us" className="section-space border-t border-line">
+    <div className="page-shell">
+      <SectionHeader
+        eyebrow="Služby"
+        title="Od návrhu až po údržbu"
+        intro="Webové a mobilné aplikácie, backend, cloud aj integrácie. Pracujeme s overenými technológiami a postupmi."
+      />
 
-  const APIExample = () => (
-    <div className="p-4 w-80 font-mono text-sm">
-      <div className="flex items-center gap-2 mb-3">
-        <div className="w-3 h-3 rounded-full bg-green-500"></div>
-        <span className="text-gray-600 font-sans text-xs">API Odpoveď</span>
-      </div>
-      <div className="bg-gray-900 rounded-lg p-3 text-green-400">
-        <div>{"{"}</div>
-        <div className="ml-4">"status": "success",</div>
-        <div className="ml-4">"data": [...]</div>
-        <div>{"}"}</div>
-      </div>
-    </div>
-  );
+      <ul className="mt-12 grid gap-x-12 sm:grid-cols-2 lg:mt-16 lg:gap-x-20">
+        {services.map((service, index) => (
+          <li key={service.title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-t border-line py-8 lg:py-10">
+            <span className="pt-1 font-mono text-[13px] leading-6 text-brand" aria-hidden="true">0{index + 1}</span>
+            <div className="flex flex-col">
+              <h3 className="text-[24px] font-medium leading-tight tracking-[-0.02em] text-ink">{service.title}</h3>
+              <p className="mt-3 max-w-[26rem] text-[15px] leading-[1.7] text-ink-2">{sk(service.description)}</p>
+              <p className="mt-auto pt-6 font-mono text-xs leading-5 text-ink-3">{service.stack.join(" · ")}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
 
-  const TechMetrics = () => (
-    <div className="p-4 w-64">
-      <div className="flex items-center gap-2 mb-4">
-        <Cpu className="w-5 h-5 text-[#2968A3]" />
-        <span className="font-semibold text-gray-800">Výkon</span>
-      </div>
-      <div className="space-y-3">
-        <div className="flex justify-between">
-          <span className="text-sm text-gray-600">Čas načítania</span>
-          <span className="text-sm font-bold text-green-600">0.8s</span>
-        </div>
-        <div className="w-full bg-gray-200 rounded-full h-2">
-          <div className="bg-gradient-to-r from-[#2968A3] to-sky-500 h-2 rounded-full w-5/6"></div>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          <div className="text-center">
-            <div className="text-lg font-bold text-[#2968A3]">99.9%</div>
-            <div className="text-xs text-gray-600">Uptime</div>
-          </div>
-          <div className="text-center">
-            <div className="text-lg font-bold text-green-600">A+</div>
-            <div className="text-xs text-gray-600">Bezpečnosť</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-
-  return (
-    <section className="relative py-24 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-blue-50/30 to-indigo-50/40"></div>
-
-      {/* Geometric Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 right-20 w-72 h-72 bg-gradient-to-r from-sky-400/10 to-teal-400/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 left-20 w-96 h-96 bg-gradient-to-r from-blue-400/10 to-indigo-400/10 rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center rounded-full px-4 py-2 bg-gradient-to-r from-sky-50 to-teal-50 border border-sky-200/50 text-[#2968A3] text-sm font-medium mb-6">
-            <Layers className="w-4 h-4 mr-2" />
-            Naše služby
-          </div>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-[1.3]">
-            Komplexné
-            <span className="block bg-gradient-to-r from-[#2968A3] via-sky-500 to-teal-500 bg-clip-text text-transparent leading-[1.3]">
-              digitálne riešenia
-            </span>
-          </h2>
-          <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-[1.3]">
-            Ponúkame komplexné softvérové riešenia od návrhu až po implementáciu
-            a údržbu. Využívame moderné technológie a osvedčené postupy.
+      <div className="mt-16 lg:mt-24">
+        <div className="grid gap-3 lg:grid-cols-12 lg:gap-12">
+          <h3 className="text-[32px] font-medium leading-tight tracking-[-0.02em] text-ink lg:col-span-5">
+            Ako pracujeme
+          </h3>
+          <p className="max-w-[36rem] text-[17px] leading-[1.65] text-ink-2 lg:col-span-7">
+            {sk("Každý projekt prechádza rovnakými štyrmi krokmi, takže viete, čo sa práve deje a čo príde ďalej")}
           </p>
         </div>
-
-        {/* Services Grid with Floating Elements */}
-        <div className="relative mb-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <div
-                key={index}
-                className="group relative bg-white rounded-2xl p-8 border border-gray-100 shadow-card hover:shadow-card-hover transition-all duration-300 overflow-hidden"
-                data-aos="fade-up"
-                data-aos-delay={index * 100}
-              >
-                {/* Gradient overlay on hover */}
-                <div
-                  className={`absolute inset-0 bg-gradient-to-r ${service.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}
-                ></div>
-
-                <div className="relative">
-                  {/* Icon */}
-                  <div
-                    className={`inline-flex items-center justify-center w-16 h-16 rounded-xl bg-gradient-to-r ${service.gradient} mb-6 group-hover:scale-110 transition-transform duration-300`}
-                  >
-                    <service.icon className="w-8 h-8 text-white" />
-                  </div>
-
-                  {/* Content */}
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-600 leading-relaxed mb-6">
-                    {service.description}
-                  </p>
-
-                  {/* Technologies */}
-                  <div className="flex flex-wrap gap-2">
-                    {service.technologies.map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className="px-3 py-1 text-xs font-medium bg-gray-100/80 text-gray-700 rounded-full backdrop-blur-sm"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Floating element - positioned in right margin area, aligned with middle row */}
-          <FloatingCard
-            className="top-1/2 -translate-y-1/2 -mt-12 -right-32 hidden 2xl:block"
-            delay="1s"
-          >
-            <APIExample />
-          </FloatingCard>
-
-          {/* Floating element - positioned in left margin area, same height as right card */}
-          <FloatingCard
-            className="top-1/2 -translate-y-1/2 -mt-12 left-32 hidden 2xl:block"
-            delay="4s"
-          >
-            <TechMetrics />
-          </FloatingCard>
-        </div>
-
-        {/* Process Section */}
-        <div className="bg-gradient-to-br from-white to-blue-50 rounded-3xl p-12 border border-gray-100 shadow-card mb-16">
-          <div className="text-center mb-12">
-            <h3 className="font-display text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Ako{" "}
-              <span className="bg-gradient-to-r from-[#2968A3] to-sky-500 bg-clip-text text-transparent">
-                pracujeme
-              </span>
-            </h3>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Náš proces je navrhnutý tak, aby zabezpečil maximálnu
-              transparentnosť a kvalitu výsledkov.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {[
-              {
-                step: "1",
-                title: "Konzultácia",
-                desc: "Analýza požiadaviek a návrh riešenia",
-                gradient: "from-blue-500 to-cyan-500",
-              },
-              {
-                step: "2",
-                title: "Návrh",
-                desc: "Vytvorenie prototypu a technickej špecifikácie",
-                gradient: "from-green-500 to-emerald-500",
-              },
-              {
-                step: "3",
-                title: "Vývoj",
-                desc: "Implementácia s pravidelným reportingom pokroku",
-                gradient: "from-sky-500 to-blue-500",
-              },
-              {
-                step: "4",
-                title: "Nasadenie",
-                desc: "Testing, optimalizácia a spustenie do produkcie",
-                gradient: "from-orange-500 to-red-500",
-              },
-            ].map((phase, index) => (
-              <div
-                key={index}
-                className="relative text-center group"
-                data-aos="fade-up"
-                data-aos-delay={index * 150}
-              >
-                <div
-                  className={`w-16 h-16 bg-gradient-to-r ${phase.gradient} rounded-2xl flex items-center justify-center text-white text-xl font-bold mx-auto mb-4 group-hover:scale-110 transition-transform`}
-                >
-                  {phase.step}
-                </div>
-                <h4 className="text-xl font-bold text-gray-900 mb-3">
-                  {phase.title}
-                </h4>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  {phase.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* CTA Section */}
-        <div className="text-center" data-aos="fade-up">
-          <div className="bg-gradient-to-br from-white to-indigo-50 rounded-3xl p-12 border border-gray-100 shadow-card">
-            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              Pripravení začať váš projekt?
-            </h3>
-            <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-              Kontaktujte nás a porozprávajme si o vašich potrebách. Prvá
-              konzultácia je zadarmo.
-            </p>
-            <Link to="contact" spy={true} smooth={true} duration={700}>
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-[#2968A3] to-sky-500 hover:from-[#1E5580] hover:to-sky-600 text-white font-semibold px-8 py-4 text-lg group"
-              >
-                Začať projekt
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
-          </div>
-        </div>
+        <ol className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-x-12">
+          {steps.map((step, index) => (
+            <li key={step.title} className="border-t border-line pt-6">
+              <span className="font-display text-[40px] leading-none text-brand" aria-hidden="true">0{index + 1}</span>
+              <h4 className="mt-6 text-xl font-medium text-ink">{step.title}</h4>
+              <p className="mt-3 max-w-[18rem] text-[15px] leading-[1.7] text-ink-2">{sk(step.description)}</p>
+            </li>
+          ))}
+        </ol>
       </div>
 
-    </section>
-  );
-};
+      <div className="mt-16 flex flex-col gap-8 border-t border-line pt-10 lg:mt-24 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:pt-12">
+        <div className="max-w-[40rem]">
+          <h3 className="font-display text-[36px] leading-[1.15] tracking-[-0.01em] text-ink sm:text-[40px]">Pripravení začať váš projekt?</h3>
+          <p className="mt-3 text-[17px] leading-[1.65] text-ink-2">
+            {sk("Porozprávajme sa o vašich potrebách. Prvá konzultácia je zadarmo.")}
+          </p>
+        </div>
+        <a href="#contact" className={cn(buttonVariants({ size: "lg" }), "shrink-0 self-start lg:self-auto")}>
+          Bezplatná konzultácia
+          <ArrowRight size={18} strokeWidth={1.5} />
+        </a>
+      </div>
+    </div>
+  </section>
+);
 
 export default WhyUs;

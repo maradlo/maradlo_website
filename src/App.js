@@ -1,39 +1,29 @@
-import './App.css';
-import React, { Suspense, lazy } from 'react';
-const Navbar = lazy(() => import('./components/Navbar'));
-const Splash = lazy(() => import('./components/Splash'));
-const CompanyInfo = lazy(() => import('./components/CompanyInfo'));
-const WhyUs = lazy(() => import('./components/WhyUs'));
-const MyApps = lazy(() => import('./components/MyApps'));
-const Price = lazy(() => import('./components/Price'));
-const Contact = lazy(() => import('./components/Contact'));
-const Footer = lazy(() => import('./components/Footer'));
+import React from "react";
+import Navbar from "./components/Navbar";
+import Splash from "./components/Splash";
+import CompanyInfo from "./components/CompanyInfo";
+import MyApps from "./components/MyApps";
+import WhyUs from "./components/WhyUs";
+import Price from "./components/Price";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 function App() {
   return (
-    <Suspense fallback={<div>Načítávam...</div>}>
-        <div id="top"></div>
-        <Navbar />
-        <div id="home" className="pt-16">
-          <Splash />
-        </div>
-        <div id="company-info">
-          <CompanyInfo />
-        </div>
-        <div id="my-apps">
-          <MyApps />
-        </div>
-        <div id="why-us">
-          <WhyUs />
-        </div>
-        <div id="price">
-          <Price />
-        </div>
-        <div id="contact">
-          <Contact />
-        </div>
-        <Footer />
-    </Suspense>
+    <>
+      <div id="top" />
+      <a href="#main-content" className="skip-link">Preskočiť na obsah</a>
+      <Navbar />
+      <main id="main-content" tabIndex={-1}>
+        <Splash />
+        <CompanyInfo />
+        <MyApps />
+        <WhyUs />
+        <Price />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
 

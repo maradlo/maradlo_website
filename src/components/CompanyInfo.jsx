@@ -1,264 +1,83 @@
-import React, { useEffect } from "react";
-import {
-  Users,
-  Target,
-  Shield,
-  Clock,
-  HeartHandshake,
-  Award,
-  Code2,
-  Zap,
-  Cpu,
-} from "lucide-react";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import React from "react";
+import SectionHeader from "./ui/section-header";
+import { cn, sk } from "../lib/utils";
 
-const CompanyInfo = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-    });
-  }, []);
+const facts = [
+  { figure: "5+", label: "rokov skúseností" },
+  { figure: "20+", label: "dokončených projektov" },
+  { figure: "100 %", label: "spokojnosť klientov" },
+];
 
-  const FloatingCard = ({ children, className = "", delay = "0s" }) => (
-    <div
-      className={`absolute bg-white/90 backdrop-blur-sm rounded-xl shadow-xl border border-white/20 ${className}`}
-      style={{
-        animation: `float 6s ease-in-out infinite`,
-        animationDelay: delay,
-      }}
-    >
-      {children}
-    </div>
-  );
+const values = [
+  {
+    title: "Klientsky prístup",
+    description:
+      "Ku každému projektu pristupujeme individuálne, s dôrazom na potreby a ciele našich klientov.",
+  },
+  {
+    title: "Kvalita a bezpečnosť",
+    description:
+      "Dbáme na kvalitu kódu a bezpečnosť, každé riešenie testujeme a nasadzujeme cez CI/CD.",
+  },
+  {
+    title: "Termíny a spoľahlivosť",
+    description:
+      "Dodržiavame dohodnuté termíny a komunikujeme otvorene počas celého projektu aj po jeho spustení.",
+  },
+  {
+    title: "Dlhodobé partnerstvo",
+    description:
+      "Po dokončení projektu neodchádzame. Poskytujeme podporu, konzultácie aj školenia pre váš tím.",
+  },
+];
 
-  const stats = [
-    {
-      number: "5+",
-      label: "Rokov skúseností",
-      icon: Award,
-      gradient: "from-blue-500 to-indigo-600",
-    },
-    {
-      number: "20+",
-      label: "Dokončených projektov",
-      icon: Target,
-      gradient: "from-green-500 to-emerald-600",
-    },
-    {
-      number: "24/7",
-      label: "Technická podpora",
-      icon: Shield,
-      gradient: "from-sky-500 to-blue-600",
-    },
-    {
-      number: "100%",
-      label: "Spokojnosť klientov",
-      icon: HeartHandshake,
-      gradient: "from-orange-500 to-red-600",
-    },
-  ];
+const CompanyInfo = () => (
+  <section id="company-info" className="section-space">
+    <div className="page-shell">
+      <SectionHeader
+        eyebrow="O nás"
+        title="Rozumieme kódu aj vášmu biznisu"
+        intro="Sme špecialisti na vývoj softvéru na mieru. Kombinujeme technické know-how s porozumením pre biznis našich klientov."
+      />
 
-  const values = [
-    {
-      icon: Users,
-      title: "Klientsky prístup",
-      description:
-        "Ku každému projektu pristupujeme individuálne s dôrazom na potreby a ciele našich klientov.",
-      gradient: "from-blue-500 to-cyan-500",
-    },
-    {
-      icon: Shield,
-      title: "Kvalita a bezpečnosť",
-      description:
-        "Dodržujeme najvyššie štandardy kvality kódu, bezpečnosti a testovanie každého riešenia, ako aj dôsledné nasadenie procesov CI/CD.",
-      gradient: "from-green-500 to-emerald-500",
-    },
-    {
-      icon: Clock,
-      title: "Termíny a spoľahlivosť",
-      description:
-        "Rešpektujeme dohodnuté termíny a zabezpečujeme transparentnú komunikáciu počas celého procesu, aj po spustení projektu.",
-      gradient: "from-sky-500 to-blue-500",
-    },
-    {
-      icon: HeartHandshake,
-      title: "Dlhodobé partnerstvo",
-      description:
-        "Poskytujeme kompletnú podporu aj po dokončení projektu, budujeme dlhodobé partnerstvá a poskytujeme konzultácie ako aj školenia pre váš tím.",
-      gradient: "from-orange-500 to-red-500",
-    },
-  ];
-
-  const TechStack = () => (
-    <div className="p-4 w-64">
-      <div className="flex items-center gap-2 mb-4">
-        <div className="w-6 h-6 rounded bg-gradient-to-r from-[#2968A3] to-sky-500"></div>
-        <span className="font-semibold text-gray-800">Technológie</span>
-      </div>
-      <div className="grid grid-cols-2 gap-2">
-        {[
-          "Typescript",
-          "NodeJS",
-          "Flutter",
-          "Swift",
-          "React",
-          "Vue",
-          "Database",
-          "CI/CD",
-        ].map((tech, index) => (
-          <div key={index} className="bg-gray-50 rounded-lg p-2 text-center">
-            <div className="text-xs font-medium text-gray-700">{tech}</div>
+      <dl className="mt-12 grid grid-cols-3 border-y border-line lg:mt-16">
+        {facts.map((fact, index) => (
+          <div
+            key={fact.label}
+            className={cn(
+              "flex min-w-0 flex-col-reverse justify-end py-8 lg:py-10",
+              index > 0 && "border-l border-line pl-4 sm:pl-8 lg:pl-12"
+            )}
+          >
+            <dt className="mt-3 max-w-[10rem] text-[13px] leading-5 text-ink-2 sm:text-[15px]">{fact.label}</dt>
+            <dd className="tabular font-display text-[32px] leading-none tracking-[-0.02em] text-ink min-[375px]:text-[40px] sm:text-[64px] lg:text-[80px]">
+              {fact.figure}
+            </dd>
           </div>
         ))}
-      </div>
-    </div>
-  );
+      </dl>
 
-  const ProjectTimeline = () => (
-    <div className="p-4 w-72">
-      <div className="flex items-center gap-2 mb-4">
-        <Zap className="w-5 h-5 text-[#2968A3]" />
-        <span className="font-semibold text-gray-800">Harmonogram projektu</span>
-      </div>
-      <div className="space-y-3">
-        {["Analýza", "Dizajn", "Vývoj", "Spustenie"].map(
-          (phase, index) => (
-            <div key={index} className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-r from-[#2968A3] to-sky-500 flex items-center justify-center text-white text-xs font-bold">
-                {index + 1}
-              </div>
-              <span className="text-sm text-gray-700">{phase}</span>
-            </div>
-          )
-        )}
-      </div>
-    </div>
-  );
-
-  return (
-    <section className="relative py-24 overflow-hidden">
-      {/* Background - white for contrast */}
-      <div className="absolute inset-0 bg-white"></div>
-
-      {/* Geometric Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-40 left-20 w-64 h-64 bg-gradient-to-r from-blue-400/5 to-sky-400/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-40 right-20 w-80 h-80 bg-gradient-to-r from-indigo-400/5 to-blue-400/5 rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center rounded-full px-4 py-2 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200/50 text-blue-700 text-sm font-medium mb-6">
-            <Cpu className="w-4 h-4 mr-2" />O spoločnosti Maradlo
-          </div>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-            Kto sme a čo
-            <span className="block bg-gradient-to-r from-[#2968A3] via-sky-500 to-teal-500 bg-clip-text text-transparent">
-              robíme
-            </span>
-          </h2>
-          <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            Sme špecialisti na vývoj profesionálnych softvérových riešení.
-            Kombinujeme technické know-how s hlbokým porozumením biznisu našich
-            klientov.
+      <div className="mt-16 grid gap-6 lg:mt-24 lg:grid-cols-12 lg:gap-12">
+        <p className="section-eyebrow lg:col-span-3 lg:self-start lg:pt-3">Naša misia</p>
+        <div className="lg:col-span-9">
+          <p className="max-w-[56rem] font-display text-[32px] leading-[1.15] tracking-[-0.01em] text-ink sm:text-[40px] lg:text-[48px]">
+            {sk(
+              "Z nápadov našich klientov robíme digitálne riešenia, ktoré prinášajú skutočnú hodnotu ich biznisu aj používateľom"
+            )}
           </p>
+
+          <ul className="mt-12 grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:mt-16 lg:gap-y-10">
+            {values.map((value) => (
+              <li key={value.title} className="border-t border-line pt-6">
+                <h3 className="text-xl font-medium tracking-[-0.01em] text-ink">{value.title}</h3>
+                <p className="mt-3 max-w-[25rem] text-[15px] leading-[1.7] text-ink-2">{sk(value.description)}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        {/* Stats with modern design */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-          {stats.map((stat, index) => (
-            <div
-              key={index}
-              className="group bg-white rounded-2xl p-6 border border-gray-100 shadow-card hover:shadow-card-hover transition-all duration-300"
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
-            >
-              <div
-                className={`inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r ${stat.gradient} rounded-2xl mb-4 group-hover:scale-110 transition-transform`}
-              >
-                <stat.icon className="w-8 h-8 text-white" />
-              </div>
-              <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
-                {stat.number}
-              </div>
-              <div className="text-gray-600 font-medium">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-
-        {/* Mission Statement with floating elements */}
-        <div className="relative mb-24">
-          <div
-            className="bg-gradient-to-br from-white to-blue-50 rounded-3xl p-12 border border-gray-100 shadow-card"
-            data-aos="fade-up"
-          >
-            <div className="max-w-4xl mx-auto text-center">
-              <h3 className="font-display text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Naša misia
-              </h3>
-              <p className="text-xl text-gray-700 leading-relaxed mb-8">
-                Transformujeme nápady našich klientov na úspešné digitálne
-                riešenia, ktoré prinášajú skutočnú hodnotu ich businessu a
-                používateľom.
-              </p>
-              <div className="inline-flex items-center justify-center w-20 h-1 bg-gradient-to-r from-[#2968A3] to-sky-500 rounded-full"></div>
-            </div>
-          </div>
-
-          {/* Floating element - positioned in right margin area */}
-          <FloatingCard
-            className="-top-16 -right-24 hidden 2xl:block"
-            delay="0s"
-          >
-            <TechStack />
-          </FloatingCard>
-
-          {/* Floating element - positioned in left margin area */}
-          <FloatingCard
-            className="-bottom-16 -left-32 hidden 2xl:block"
-            delay="3s"
-          >
-            <ProjectTimeline />
-          </FloatingCard>
-        </div>
-
-        {/* Values with gradient cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {values.map((value, index) => (
-            <div
-              key={index}
-              className="group relative bg-white rounded-2xl p-8 border border-gray-100 shadow-card hover:shadow-card-hover transition-all duration-300 overflow-hidden"
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
-            >
-              {/* Gradient overlay on hover */}
-              <div
-                className={`absolute inset-0 bg-gradient-to-r ${value.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}
-              ></div>
-
-              <div className="relative">
-                <div
-                  className={`inline-flex items-center justify-center w-14 h-14 bg-gradient-to-r ${value.gradient} rounded-xl mb-6 group-hover:scale-110 transition-transform`}
-                >
-                  <value.icon className="w-7 h-7 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                  {value.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  {value.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
       </div>
-
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default CompanyInfo;

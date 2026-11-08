@@ -1,157 +1,70 @@
 import React from "react";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Globe,
-  Smartphone,
-  Code,
-  ExternalLink,
-  ArrowUp,
-} from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import Logo from "./Logo";
 
+const links = [
+  { label: "Webové aplikácie", href: "#why-us" },
+  { label: "Mobilné aplikácie", href: "#why-us" },
+  { label: "API integrácie", href: "#why-us" },
+  { label: "Naše aplikácie", href: "#my-apps" },
+];
+
+const linkClass = "inline-flex min-h-11 items-center text-[15px] leading-6 text-night-ink-2 transition-colors hover:text-night-ink";
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
-  const services = [
-    { name: "Webové aplikácie", icon: Globe },
-    { name: "Mobilné aplikácie", icon: Smartphone },
-    { name: "API integrácie", icon: Code },
-    { name: "Naše aplikácie", icon: ExternalLink, href: "#my-apps" },
-  ];
-
-  const companyInfo = [
-    "Profesionálne softvérové riešenia",
-    "5+ rokov skúseností",
-    "20+ úspešných projektov",
-  ];
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-gradient-to-br from-gray-900 via-[#2968A3] to-gray-900 text-white overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#2968A3] via-sky-400 to-teal-400"></div>
-        <div className="absolute top-10 left-20 w-64 h-64 bg-gradient-to-r from-sky-400/10 to-teal-400/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 right-20 w-80 h-80 bg-gradient-to-r from-[#2968A3]/20 to-sky-400/10 rounded-full blur-3xl"></div>
-      </div>
+    <footer className="bg-night text-night-ink">
+      <div className="page-shell">
+        <div className="grid gap-10 border-t border-night-line pt-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-16 lg:pt-16">
+          <div className="sm:col-span-2 lg:col-span-6">
+            <a href="#top" aria-label="Maradlo — späť hore" className="inline-flex min-h-11 items-center">
+              <Logo size={32} />
+            </a>
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-night-ink-2">
+              Vyvíjame webové a mobilné aplikácie na mieru, od prvého návrhu až po podporu po spustení
+            </p>
+            <p className="mt-4 text-sm text-night-ink-3">5+ rokov skúseností · 20+ úspešných projektov</p>
+          </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Main Footer Content */}
-        <div className="py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-            {/* Company Info */}
-            <div className="lg:col-span-2 space-y-6">
-              <div className="max-w-md">
-                <h3 className="text-xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent mb-4">
-                  Maradlo
-                </h3>
-                <p className="text-gray-300 leading-relaxed mb-6">
-                  Špecializujeme sa na vývoj profesionálnych softvérových
-                  riešení. Transformujeme nápady na úspešné digitálne produkty.
-                </p>
-                <div className="space-y-2">
-                  {companyInfo.map((info, index) => (
-                    <div
-                      key={index}
-                      className="flex items-center gap-2 text-gray-400"
-                    >
-                      <div className="w-1.5 h-1.5 bg-gray-500 rounded-full"></div>
-                      <span className="text-sm">{info}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Services */}
-            <div className="space-y-6">
-              <h4 className="text-lg font-semibold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-                Naše služby
-              </h4>
-              <div className="space-y-4">
-                {services.map((service, index) => (
-                  <div
-                    key={index}
-                    className="group flex items-center gap-3 text-gray-300 hover:text-white transition-all duration-200"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-gradient-to-r from-sky-300/20 to-teal-300/20 flex items-center justify-center group-hover:from-sky-300/30 group-hover:to-teal-300/30 transition-all">
-                      <service.icon className="w-4 h-4" />
-                    </div>
-                    <span className="text-sm group-hover:translate-x-1 transition-transform">
-                      {service.name}
-                    </span>
-                  </div>
-                ))}
-                <div className="pt-2">
-                  <a
-                    href="#why-us"
-                    className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-sky-300 transition-colors group"
-                  >
-                    Všetky služby
-                    <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          <nav aria-label="Služby" className="lg:col-span-3">
+            <h2 className="text-sm font-normal text-night-ink-3">Služby</h2>
+            <ul className="mt-2">
+              {links.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className={linkClass}>
+                    {link.label}
                   </a>
-                </div>
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            {/* Contact */}
-            <div className="space-y-6">
-              <h4 className="text-lg font-semibold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-                Kontakt
-              </h4>
-              <div className="space-y-4">
-                <a
-                  href="mailto:marek.zacik@maradlo.sk"
-                  className="group flex items-center gap-3 text-gray-300 hover:text-sky-300 transition-all duration-200"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-r from-sky-300/20 to-teal-300/20 flex items-center justify-center group-hover:from-sky-300/30 group-hover:to-teal-300/30 transition-all">
-                    <Mail className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                  </div>
-                  <span className="text-sm group-hover:translate-x-1 transition-transform">
-                    marek.zacik@maradlo.sk
-                  </span>
+          <div className="min-w-0 lg:col-span-3">
+            <h2 className="text-sm font-normal text-night-ink-3">Kontakt</h2>
+            <ul className="mt-2">
+              <li>
+                <a href="mailto:marek.zacik@maradlo.sk" className={`${linkClass} max-w-full [overflow-wrap:anywhere]`}>
+                  marek.zacik@maradlo.sk
                 </a>
-                <a
-                  href="tel:+421904237003"
-                  className="group flex items-center gap-3 text-gray-300 hover:text-green-400 transition-all duration-200"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-500/20 flex items-center justify-center group-hover:from-green-500/30 group-hover:to-emerald-500/30 transition-all">
-                    <Phone className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                  </div>
-                  <span className="text-sm group-hover:translate-x-1 transition-transform">
-                    +421 904 237 003
-                  </span>
+              </li>
+              <li>
+                <a href="tel:+421904237003" className={`${linkClass} tabular`}>
+                  +421 904 237 003
                 </a>
-                <div className="pt-2">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                    <p className="text-xs text-gray-500">
-                      Pondelok - Piatok: 9:00 - 17:00
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+              </li>
+              <li className="mt-2 text-[15px] leading-6 text-night-ink-3">Po–Pi 9:00–17:00</li>
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-gray-800/50 py-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-4">
-              <div className="text-sm text-gray-400">
-                © {currentYear} Maradlo. Všetky práva vyhradené.
-              </div>
-              <button
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="group flex items-center gap-2 text-xs text-gray-500 hover:text-sky-300 transition-colors"
-              >
-                <ArrowUp className="w-3 h-3 group-hover:-translate-y-0.5 transition-transform" />
-                Späť hore
-              </button>
-            </div>
-          </div>
+        <div className="mt-12 flex flex-col gap-4 border-t border-night-line py-6 text-sm leading-6 text-night-ink-3 sm:flex-row sm:items-center sm:justify-between lg:mt-16">
+          <p>© {year} Maradlo s.r.o. Všetky práva vyhradené.</p>
+          <a href="#top" className="inline-flex min-h-11 items-center gap-2 self-start transition-colors hover:text-night-ink sm:self-auto">
+            <ArrowUp size={18} strokeWidth={1.5} aria-hidden="true" />
+            Späť hore
+          </a>
         </div>
       </div>
     </footer>

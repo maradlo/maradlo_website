@@ -1,114 +1,124 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Professional color palette with logo blue #2968A3 */
-    --background: 0 0% 100%;
-    --foreground: 220 15% 15%;
-    --card: 0 0% 100%;
-    --card-foreground: 220 15% 15%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 15%;
-    --primary: 209 60% 40%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 220 10% 96%;
-    --secondary-foreground: 220 15% 25%;
-    --muted: 220 10% 95%;
-    --muted-foreground: 220 10% 40%;
-    --accent: 220 15% 92%;
-    --accent-foreground: 220 15% 15%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 220 10% 88%;
-    --input: 220 10% 92%;
-    --ring: 209 60% 50%;
-    --radius: 0.5rem;
+    /* Warm paper ramp, written as RGB channels so Tailwind can add opacity */
+    --paper: 247 244 238; /* #f7f4ee page */
+    --surface: 253 251 247; /* #fdfbf7 cards */
+    --raised: 239 233 223; /* #efe9df stage, inputs, hover */
+    --ink: 31 27 22; /* #1f1b16 primary text */
+    --ink-2: 94 85 74; /* #5e554a secondary text */
+    --ink-3: 110 101 90; /* #6e655a muted text, meta, icons */
 
-    /* Custom colors based on logo blue #2968A3 */
-    --blue-brand: 209 60% 40%;
-    --blue-brand-light: 209 50% 50%;
-    --blue-brand-lighter: 209 40% 55%;
-    --gray-50: 220 10% 98%;
-    --gray-100: 220 10% 95%;
-    --gray-200: 220 10% 88%;
-    --gray-300: 220 10% 75%;
-    --gray-400: 220 10% 60%;
-    --gray-500: 220 10% 45%;
-    --gray-600: 220 10% 35%;
-    --gray-700: 220 15% 25%;
-    --gray-800: 220 15% 15%;
-    --gray-900: 220 15% 8%;
+    /* Logo blue, the one accent */
+    --brand: 41 104 163; /* #2968a3 */
+    --brand-hover: 33 87 138; /* #21578a */
+
+    color-scheme: light;
   }
-}
 
-@layer base {
-  * {
-    @apply border-border;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: "Inter", system-ui, sans-serif;
+    @apply bg-paper font-sans text-ink antialiased;
     margin: 0;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    font-size: 16px;
     line-height: 1.6;
+    text-rendering: optimizeLegibility;
   }
 
-  .font-display {
-    font-family: "Nunito", "Inter", system-ui, sans-serif;
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--brand) / 0.16);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-7xl px-6 lg:px-10;
+  }
+
+  .section-space {
+    @apply py-[72px] lg:py-28;
+  }
+
+  .section-eyebrow {
+    @apply flex items-center gap-3 text-sm font-medium text-ink-2;
+  }
+
+  .section-eyebrow::before {
+    content: "";
+    @apply h-px w-5 shrink-0 bg-brand;
+  }
+
+  .skip-link {
+    @apply fixed left-6 top-4 z-[100] -translate-y-24 rounded-lg bg-ink px-5 py-3 text-paper transition-transform focus:translate-y-0;
+  }
+
+  .hero-stage {
+    @apply relative flex h-[624px] items-start justify-center overflow-hidden rounded-[20px] border border-line bg-[#eae8e0] pt-6;
+  }
+
+  .app-gallery {
+    @apply flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0;
+    scrollbar-color: rgb(var(--ink-3) / 0.5) transparent;
+    scrollbar-width: thin;
+  }
+
+  .app-gallery > figure {
+    @apply w-full max-w-[232px] shrink-0 snap-start sm:w-auto sm:max-w-none;
+  }
+
+  .app-gallery::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .app-gallery::-webkit-scrollbar-thumb {
+    @apply rounded bg-ink-3/40;
   }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .gradient-professional {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--blue-brand)) 0%,
-      hsl(var(--blue-brand-light)) 100%
-    );
-  }
-
-  .gradient-subtle {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--gray-50)) 0%,
-      hsl(var(--gray-100)) 100%
-    );
-  }
-
-  .shadow-professional {
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1),
-      0 20px 25px -5px rgb(0 0 0 / 0.04);
-  }
-
-  .shadow-elegant {
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05),
-      0 4px 6px -2px rgb(0 0 0 / 0.03);
-  }
-
-  .shadow-card {
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.04), 0 4px 12px rgb(0 0 0 / 0.03);
-  }
-
-  .shadow-card-hover {
-    box-shadow: 0 4px 12px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.04);
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
