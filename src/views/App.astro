@@ -1,0 +1,42 @@
+---
+import PageHead from "../components/PageHead.astro";
+import Split from "../components/Split.astro";
+import Shots from "../components/Shots.astro";
+import { APPS } from "../content/apps.js";
+import { path } from "../lib/site.js";
+const { t, lang, id } = Astro.props;
+const app = APPS[id];
+const text = t.appText[id];
+const p = t.appsPage;
+const released = new Date(app.released).toLocaleDateString(t.locale, { month: "long", year: "numeric", timeZone: "UTC" });
+const facts = [[p.released, released], [p.category, text.category], [p.price, p.free], [p.languages, text.languages], [p.requires, `iOS ${app.minOS}`]];
+---
+<PageHead {...{ t, lang, id }} title={app.name} lead={text.lead}>
+  <a class="button" href={app.store} rel="noopener">{p.store}</a>
+</PageHead>
+{app.shots && <section class="section steel"><div class="wrap"><Shots app={app} lang={lang} eager /></div></section>}
+{text.ai && (
+  <Split title={p.aiTitle}>
+    <a slot="links" class="more" href={path(lang, "integration")}>{t.services.integration.name}</a>
+    <ul class="rows">{text.ai.map((item) => <li><h3>{item.title}</h3><p class="muted">{item.text}</p></li>)}</ul>
+  </Split>
+)}
+<section class:list={["section", text.ai ? "dark" : "steel"]}>
+  <div class="wrap split">
+    <div class="stack">
+      <img class="icon" src={app.icon.src} width="96" height="96" alt="" />
+      <dl class="specs">{facts.map(([label, value]) => <div><dt class="muted">{label}</dt><dd>{value}</dd></div>)}</dl>
+    </div>
+    <div class="stack">
+      <h2>{p.features}</h2>
+      <ul class="dash">{text.features.map((feature) => <li>{feature}</li>)}</ul>
+      <a class="button" href={path(lang, "contact")}>{p.similar}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .icon { border-radius: 22.5%; }
+  dl { width: 100%; max-width: 24rem; }
+  .dash { font-size: 1.15rem; }
+</style>

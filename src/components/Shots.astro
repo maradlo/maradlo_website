@@ -1,0 +1,17 @@
+---
+const { app, lang, eager } = Astro.props;
+---
+<ul class="shots" tabindex="0" role="region" aria-label={app.name}>
+  {app.shots.map((shot, i) => (
+    <li class="settle" style={`--shift:${i}`}>
+      <img src={shot.src.src} width={shot.src.width} height={shot.src.height} alt={shot[lang]} loading={eager ? "eager" : "lazy"} fetchpriority={eager && i === 0 ? "high" : undefined} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .shots { display: grid; width: 100%; max-width: 60rem; margin-inline: auto; grid-auto-flow: column; grid-auto-columns: minmax(13rem, 1fr); gap: clamp(0.75rem, 2vw, 1.5rem); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.75rem; }
+  li { scroll-snap-align: start; }
+  img { width: 100%; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--white); }
+  @media (min-width: 60rem) { .shots { overflow: visible; grid-auto-columns: 1fr; } li { margin-top: calc(var(--shift) * 2.5rem); } }
+</style>

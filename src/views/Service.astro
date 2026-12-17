@@ -1,0 +1,29 @@
+---
+import PageHead from "../components/PageHead.astro";
+import Split from "../components/Split.astro";
+import ServiceList from "../components/ServiceList.astro";
+import Demo from "../components/Demo.astro";
+import Faq from "../components/Faq.astro";
+import { path } from "../lib/site.js";
+const { t, lang, id } = Astro.props;
+const s = t.services[id];
+---
+<PageHead {...{ t, lang, id }} title={s.title} lead={s.lead}>
+  <a class="button" href={`${path(lang, "contact")}?dlo=${s.tool}`}>{t.service.cta}</a>
+</PageHead>
+<section class="steel show"><div class="wrap"><Demo t={t} kind={id} /></div></section>
+<Split title={t.service.uses} ticks>
+  <ul class="grid2">{s.uses.map((use) => <li><h3>{use.title}</h3><p class="muted">{use.text}</p></li>)}</ul>
+</Split>
+<section class="section dark">
+  <div class="wrap pair">
+    <div class="stack"><h2>{t.service.needs}</h2><ul class="dash">{s.needs.map((need) => <li>{need}</li>)}</ul></div>
+    <div class="stack"><h2>{t.service.skip}</h2><p class="lead">{s.skip}</p></div>
+  </div>
+</section>
+<Faq t={t} items={s.faq} />
+<Split title={t.service.related} tone="steel"><ServiceList t={t} lang={lang} except={id} /></Split>
+
+<style>
+  .show { padding-block: clamp(2rem, 5vw, 4rem); }
+</style>

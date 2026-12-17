@@ -1,0 +1,20 @@
+---
+import { path, ROUTES } from "../lib/site.js";
+const { t, lang, id, title, lead } = Astro.props;
+const parent = ROUTES[id].parent;
+---
+<div class="wrap head">
+  <div class="stack">
+    {parent && (
+      <nav aria-label={t.breadcrumbs}><a class="more" href={path(lang, parent)}>{t.labels[parent]}</a></nav>
+    )}
+    <h1>{title}</h1>
+  </div>
+  {lead && <div class="stack"><p class="lead">{lead}</p><slot /></div>}
+</div>
+
+<style>
+  .head { display: grid; gap: 1.5rem clamp(2rem, 5vw, 5rem); padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4rem); }
+  h1 { max-width: 18ch; }
+  @media (min-width: 60rem) { .head { grid-template-columns: 7fr 5fr; align-items: end; } }
+</style>

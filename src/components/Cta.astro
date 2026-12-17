@@ -1,0 +1,20 @@
+---
+import { path } from "../lib/site.js";
+const { t, lang } = Astro.props;
+---
+<section class="section yellow">
+  <div class="wrap cta">
+    <div class="stack">
+      <h2>{t.cta.title}</h2>
+      <p class="lead">{t.cta.text}</p>
+    </div>
+    <a class="button large" href={path(lang, "contact")}>{t.consult}</a>
+  </div>
+</section>
+
+<style>
+  .cta { display: grid; gap: 2rem; align-items: end; }
+  h2 { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 760; font-stretch: 82%; line-height: 1; }
+  .button { justify-self: start; }
+  @media (min-width: 60rem) { .cta { grid-template-columns: 1fr auto; } }
+</style>

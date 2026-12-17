@@ -1,0 +1,16 @@
+---
+import { path, childrenOf } from "../lib/site.js";
+import { getPage } from "../lib/pages.js";
+const { lang, except } = Astro.props;
+---
+<ul class="rows">
+  {childrenOf("guides").filter((id) => id !== except).map((id) => {
+    const page = getPage(lang, id);
+    return <li><a href={path(lang, id)}><h3>{page.name}</h3><p class="muted">{page.description}</p></a></li>;
+  })}
+</ul>
+
+<style>
+  h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+  p { max-width: 40rem; }
+</style>

@@ -1,0 +1,81 @@
+---
+import { euro } from "../lib/euro.js";
+import { path } from "../lib/site.js";
+const { t, lang } = Astro.props;
+const c = t.calc;
+const WEEKS = 46;
+const inputs = [
+  { name: "people", label: c.people, min: 1, max: 20, step: 1, value: 2, unit: "" },
+  { name: "hours", label: c.hours, min: 1, max: 40, step: 1, value: 8, unit: " h" },
+  { name: "rate", label: c.rate, min: 8, max: 80, step: 1, value: 18, unit: "€" },
+  { name: "share", label: c.share, min: 10, max: 90, step: 5, value: 50, unit: " %" },
+];
+const [people, hours, rate, share] = inputs.map((input) => input.value);
+const saved = Math.round(people * hours * WEEKS * share / 100);
+const format = new Intl.NumberFormat(lang);
+const money = euro(lang);
+---
+<form class="calc" data-weeks={WEEKS}>
+  <div class="inputs">
+    {inputs.map((input) => (
+      <label>
+        <span>{input.label}</span>
+        <output class="num" data-for={input.name} data-unit={input.unit}>{input.unit === "€" ? money.format(input.value) : input.value + input.unit}</output>
+        <input type="range" name={input.name} min={input.min} max={input.max} step={input.step} value={input.value} />
+      </label>
+    ))}
+  </div>
+  <div class="result">
+    <p aria-live="polite">
+      <strong class="num" data-hours>{format.format(saved)}</strong>
+      <span>{c.perYear} {c.worth} <b class="num" data-euro>{money.format(saved * rate)}</b></span>
+    </p>
+    <p class="muted">{c.note}</p>
+    <a class="button" href={path(lang, "contact")}>{c.cta}</a>
+  </div>
+</form>
+
+<style>
+  .calc { display: grid; gap: clamp(2.5rem, 5vw, 5rem); }
+  @media (min-width: 60rem) { .calc { grid-template-columns: 1fr 1fr; align-items: center; } }
+  .inputs { display: grid; gap: 1.6rem; }
+  label { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; }
+  output { font-weight: 600; }
+  input {
+    grid-column: 1 / -1; appearance: none; width: 100%; height: 2.6rem; margin: 0; border-radius: 2px; cursor: ew-resize;
+    background:
+      repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10%) 0 0 / 100% 55% no-repeat,
+      repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 2%) 0 0 / 100% 28% no-repeat,
+      var(--yellow);
+  }
+  input::-webkit-slider-thumb { appearance: none; width: 12px; height: 3.2rem; background: var(--red); border: 2px solid var(--white); border-radius: 3px; }
+  input::-moz-range-thumb { width: 9px; height: 3rem; background: var(--red); border: 2px solid var(--white); border-radius: 3px; }
+  .result { display: grid; gap: 1.5rem; justify-items: start; }
+  strong { display: block; color: var(--yellow); font-size: clamp(5rem, 13vw, 11rem); line-height: 0.95; font-weight: 800; font-stretch: 72%; letter-spacing: -0.03em; }
+  .result span { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+  .result b { font-weight: 600; white-space: nowrap; }
+  .muted { max-width: 30rem; }
+</style>
+
+<script>
+  import { euro } from "../lib/euro.js";
+
+  document.querySelectorAll<HTMLFormElement>(".calc").forEach((form) => {
+    const { lang } = document.documentElement;
+    const format = new Intl.NumberFormat(lang);
+    const money = euro(lang);
+    const value = (name: string) => Number((form.elements.namedItem(name) as HTMLInputElement).value);
+    const set = (selector: string, text: string) => { form.querySelector(selector)!.textContent = text; };
+    const update = () => {
+      form.querySelectorAll<HTMLOutputElement>("output").forEach((output) => {
+        const { for: name, unit } = output.dataset;
+        output.textContent = unit === "€" ? money.format(value(name!)) : value(name!) + unit!;
+      });
+      const hours = Math.round(value("people") * value("hours") * Number(form.dataset.weeks) * value("share") / 100);
+      set("[data-hours]", format.format(hours));
+      set("[data-euro]", money.format(hours * value("rate")));
+    };
+    form.addEventListener("input", update);
+    update();
+  });
+</script>

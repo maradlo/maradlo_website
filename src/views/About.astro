@@ -1,0 +1,33 @@
+---
+import PageHead from "../components/PageHead.astro";
+import Split from "../components/Split.astro";
+import { path } from "../lib/site.js";
+const { t, lang, id } = Astro.props;
+const p = t.about;
+---
+<PageHead {...{ t, lang, id }} title={p.title} lead={p.lead}>
+  <a class="button" href={path(lang, "contact")}>{t.consult}</a>
+</PageHead>
+<section class="yellow facts">
+  <dl class="wrap">{p.facts.map((fact) => <div><dt>{fact.label}</dt><dd class="num">{fact.figure}</dd></div>)}</dl>
+</section>
+<Split title={p.valuesTitle}>
+  <ul class="grid2">{p.values.map((value) => <li><h3>{value.title}</h3><p class="muted">{value.text}</p></li>)}</ul>
+</Split>
+<Split title={p.nameTitle} tone="dark">
+  <div class="stack name">{p.nameText.map((text) => <p>{text}</p>)}</div>
+</Split>
+<Split title={p.stackTitle}>
+  <dl class="tech">{p.stack.map((item) => <div><dt>{item.label}</dt><dd class="muted">{item.value}</dd></div>)}</dl>
+</Split>
+
+<style>
+  .facts { padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .facts dl { display: grid; gap: 1.5rem; }
+  .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-left: 2px solid var(--ink); padding-left: clamp(0.6rem, 1.5vw, 1.25rem); }
+  @media (min-width: 40rem) { .facts dl { grid-template-columns: repeat(3, 1fr); } }
+  .facts dd { font-size: clamp(4.5rem, 11vw, 9rem); font-weight: 800; font-stretch: 72%; line-height: 0.95; letter-spacing: -0.03em; }
+  .name p { font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.45; max-width: 40rem; }
+  .tech div { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding-block: 0.9rem; border-top: 1px solid var(--edge); }
+  .tech dt { font-weight: 600; }
+</style>

@@ -1,0 +1,43 @@
+---
+import PageHead from "../components/PageHead.astro";
+import Shots from "../components/Shots.astro";
+import { APPS } from "../content/apps.js";
+import { childrenOf, path } from "../lib/site.js";
+const { t, lang, id } = Astro.props;
+const [main, ...others] = childrenOf("apps");
+---
+<PageHead {...{ t, lang, id }} title={t.appsPage.title} lead={t.appsPage.lead} />
+<section class="section steel">
+  <div class="wrap split">
+    <div class="stack">
+      <img class="icon" src={APPS[main].icon.src} width="88" height="88" alt="" />
+      <h2>{APPS[main].name}</h2>
+      <p class="lead">{t.appText[main].short}</p>
+      <a class="button" href={path(lang, main)}>{t.appsPage.detail}</a>
+    </div>
+    <Shots app={APPS[main]} lang={lang} eager />
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <ul class="rows apps">
+      {others.map((app) => (
+        <li>
+          <a href={path(lang, app)}>
+            <img class="icon" src={APPS[app].icon.src} width="72" height="72" alt="" loading="lazy" />
+            <div><h2>{APPS[app].name}</h2><p class="muted">{t.appText[app].short}</p></div>
+            <p class="meta">{t.appText[app].category}<br /><span class="num">{APPS[app].released.slice(0, 4)}</span></p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .icon { border-radius: 22.5%; border: 1px solid var(--edge); }
+  .apps a { grid-template-columns: auto 1fr; gap: 0.5rem 1.5rem; align-items: start; }
+  .apps h2 { font-size: 1.6rem; margin-bottom: 0.35rem; }
+  .meta { grid-column: 2; }
+  @media (min-width: 48rem) { .apps a { grid-template-columns: auto 1fr 12rem; } .meta { grid-column: auto; text-align: right; } }
+</style>

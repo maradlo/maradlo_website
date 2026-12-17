@@ -1,0 +1,65 @@
+---
+import "../styles/global.css";
+import latin from "../assets/fonts/archivo-latin.woff2?url";
+import slovak from "../assets/fonts/archivo-slovak.woff2?url";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { LANGS, ORIGIN, path, plain } from "../lib/site.js";
+const { t, lang, id, schema, tone, noindex } = Astro.props;
+const title = plain(Astro.props.title);
+const description = plain(Astro.props.description);
+const canonical = ORIGIN + path(lang, id);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {LANGS.map((code) => <link rel="alternate" hreflang={code} href={ORIGIN + path(code, id)} />)}
+        <link rel="alternate" hreflang="x-default" href={ORIGIN + path("sk", id)} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Maradlo" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={`${ORIGIN}/og.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:locale" content={t.locale.replace("-", "_")} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script type="application/ld+json" set:html={schema} />
+      </>
+    )}
+    <meta name="theme-color" content="#ffcb05" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    {[latin, lang === "sk" && slovak].filter(Boolean).map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+  </head>
+  <body class={tone}>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header t={t} lang={lang} id={id} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer t={t} lang={lang} />
+  </body>
+</html>
+
+<style>
+  .skip { position: fixed; z-index: 20; left: 1rem; top: 1rem; padding: 0.8rem 1.2rem; background: var(--ink); color: var(--yellow); border-radius: var(--radius); translate: 0 -6rem; }
+  .skip:focus { translate: 0 0; }
+</style>
+
+<script>
+  // Starts the paused CSS animation of an element once it scrolls into view
+  const seen = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    target.classList.add("play");
+    seen.unobserve(target);
+  }), { threshold: 0.35 });
+  document.querySelectorAll("[data-play]").forEach((element) => seen.observe(element));
+</script>

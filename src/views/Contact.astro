@@ -1,0 +1,55 @@
+---
+import PageHead from "../components/PageHead.astro";
+import Steps from "../components/Steps.astro";
+import { companyDetails, EMAIL, PHONE, PHONE_HREF } from "../lib/site.js";
+const { t, lang, id } = Astro.props;
+const p = t.contact;
+---
+<PageHead {...{ t, lang, id }} title={p.title} lead={p.lead} />
+<div class="wrap grid">
+  <dl class="direct">
+    <div><dt>{p.email}</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
+    <div><dt>{p.phone}</dt><dd class="num"><a href={PHONE_HREF}>{PHONE}</a></dd><dd class="hours">{p.hours}</dd></div>
+    <div><dt>{t.company.title}</dt>{companyDetails(t).map((line) => <dd>{line}</dd>)}</div>
+  </dl>
+  <form action={`mailto:${EMAIL}`} method="post" enctype="text/plain" data-subject={p.subject} data-tool={p.tool}>
+    <h2>{p.formTitle}</h2>
+    <label>{p.topic}<select name="topic">{p.topics.map((topic) => <option>{topic}</option>)}</select></label>
+    <label>{p.message}<textarea name="message" rows="5" required placeholder={p.messagePlaceholder}></textarea></label>
+    <label>{p.name}<input name="name" autocomplete="name" /></label>
+    <button class="button">{p.submit}</button>
+    <p class="muted">{p.formNote}</p>
+  </form>
+</div>
+<section class="section"><div class="wrap"><Steps title={p.nextTitle} steps={p.next} /></div></section>
+
+<style>
+  .grid { display: grid; gap: 3rem clamp(2rem, 5vw, 5rem); padding-bottom: var(--section); }
+  @media (min-width: 60rem) { .grid { grid-template-columns: 5fr 6fr; } }
+  .direct { display: grid; gap: 2rem; align-content: start; }
+  dt { font-weight: 600; }
+  .direct a { font-size: clamp(1.25rem, 2.3vw, 1.9rem); font-weight: 680; font-stretch: 88%; letter-spacing: -0.015em; overflow-wrap: anywhere; text-decoration-thickness: 2px; }
+  form { display: grid; gap: 1.25rem; justify-items: start; background: var(--white); padding: clamp(1.25rem, 3vw, 2.5rem); border: 1.5px solid var(--ink); border-radius: var(--radius); }
+  form h2 { font-size: 1.6rem; }
+  label { display: grid; gap: 0.4rem; width: 100%; font-weight: 600; }
+  input, select, textarea { width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem; font-weight: 400; background: var(--white); border: 1.5px solid #6d777c; border-radius: var(--radius); }
+  textarea { resize: vertical; }
+  form .muted { font-size: 1rem; color: var(--ink-2); }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("form[data-tool]")!;
+  const { subject, tool } = form.dataset;
+  const message = form.elements.namedItem("message") as HTMLTextAreaElement;
+
+  // Arriving from the hero with ?dlo=fakturovadlo
+  const wanted = new URLSearchParams(location.search).get("dlo");
+  if (wanted && /^\p{L}{4,24}$/u.test(wanted)) message.value = `${tool} ${wanted}. `;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const body = `${data.get("message")}\n\n${data.get("name")}`;
+    location.href = `${form.action}?subject=${encodeURIComponent(`${subject}: ${data.get("topic")}`)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

@@ -1,0 +1,31 @@
+---
+import PageHead from "../components/PageHead.astro";
+import Split from "../components/Split.astro";
+import GuideList from "../components/GuideList.astro";
+import { getPage, guide } from "../lib/pages.js";
+import { OWNER, path, typeset } from "../lib/site.js";
+const { t, lang, id } = Astro.props;
+const { frontmatter, compiledContent, getHeadings } = guide(lang, id);
+const html = (await compiledContent()).replaceAll("<table>", '<div class="scroll-x" tabindex="0"><table>').replaceAll("</table>", "</table></div>");
+const date = new Date(frontmatter.date);
+---
+<article>
+  <PageHead {...{ t, lang, id }} title={getPage(lang, id).name} />
+  <div class="wrap split body">
+    <div class="stack">
+      <p class="muted"><a href={path(lang, "about")}>{OWNER}</a>, {t.updated.toLowerCase()} <time datetime={date.toISOString().slice(0, 10)}>{date.toLocaleDateString(t.locale, { dateStyle: "long", timeZone: "UTC" })}</time></p>
+      <nav class="toc" aria-label={t.guidesPage.contents}>
+        <ol>{getHeadings().map((heading) => <li><a href={`#${heading.slug}`}>{typeset(lang, heading.text)}</a></li>)}</ol>
+      </nav>
+    </div>
+    <div class="prose" set:html={typeset(lang, html)} />
+  </div>
+</article>
+<Split title={t.guidesPage.next} tone="steel"><GuideList lang={lang} except={id} /></Split>
+
+<style>
+  .body { padding-bottom: var(--section); }
+  .toc { width: 100%; max-width: 24rem; border-top: 2px solid var(--fg); }
+  .toc a { display: block; padding-block: 0.5rem; border-bottom: 1px solid var(--edge); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+</style>

@@ -1,0 +1,42 @@
+---
+import Logo from "./Logo.astro";
+import { path, childrenOf, NAV, companyDetails, EMAIL, PHONE, PHONE_HREF } from "../lib/site.js";
+const { t, lang } = Astro.props;
+---
+<footer class="dark">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="tag">{t.footer.tagline}</p>
+        <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p class="num"><a href={PHONE_HREF}>{PHONE}</a></p>
+        <p class="muted">{t.contact.hours}</p>
+      </div>
+      <nav aria-label={t.labels.ai}>
+        <h2>{t.labels.ai}</h2>
+        <ul>{childrenOf("ai").map((id) => <li><a href={path(lang, id)}>{t.services[id].name}</a></li>)}</ul>
+      </nav>
+      <nav aria-label={t.footer.more}>
+        <h2>{t.footer.more}</h2>
+        <ul>{NAV.filter((id) => id !== "ai").map((id) => <li><a href={path(lang, id)}>{t.labels[id]}</a></li>)}</ul>
+      </nav>
+    </div>
+    <div class="sign"><Logo big /></div>
+    <div class="legal muted">
+      <p>{companyDetails(t).join(", ")}</p>
+      <p>© {new Date().getFullYear()} Maradlo. {t.footer.rights}.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { padding-block: clamp(3.5rem, 7vw, 6rem) 2rem; overflow: clip; }
+  .cols { display: grid; gap: 2.5rem; }
+  @media (min-width: 48rem) { .cols { grid-template-columns: 6fr 3fr 3fr; } }
+  .tag { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; max-width: 16ch; margin-bottom: 1.5rem; }
+  h2 { font-size: 1rem; font-stretch: 100%; letter-spacing: 0; color: var(--fg-2); font-weight: 400; margin-bottom: 0.6rem; }
+  a { text-decoration: none; display: inline-block; padding-block: 0.3rem; }
+  a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+  .sign { color: var(--yellow); margin-block: clamp(3rem, 8vw, 6rem) 2.5rem; }
+  .legal { font-size: 0.95rem; }
+</style>

@@ -1,0 +1,19 @@
+---
+// A section with its heading on the left and the content on the right.
+// Slots: "links" under the heading, "after" below both columns.
+const { title, lead, tone, ticks, flush } = Astro.props;
+---
+<section class:list={["section", tone, { flush }]}>
+  <div class="wrap">
+    {ticks && <div class="ticks section-ticks" aria-hidden="true"></div>}
+    <div class="split">
+      <div class="stack">
+        <h2>{title}</h2>
+        {lead && <p class="lead">{lead}</p>}
+        <slot name="links" />
+      </div>
+      <slot />
+    </div>
+    <slot name="after" />
+  </div>
+</section>

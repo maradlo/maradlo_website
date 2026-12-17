@@ -1,0 +1,67 @@
+---
+import Split from "../components/Split.astro";
+import ToolMaker from "../components/ToolMaker.astro";
+import Demo from "../components/Demo.astro";
+import Calculator from "../components/Calculator.astro";
+import PriceScale from "../components/PriceScale.astro";
+import Shots from "../components/Shots.astro";
+import ServiceList from "../components/ServiceList.astro";
+import GuideList from "../components/GuideList.astro";
+import { APPS } from "../content/apps.js";
+import { path } from "../lib/site.js";
+const { t, lang } = Astro.props;
+const h = t.home;
+---
+<section class="hero yellow">
+  <div class="wrap">
+    <div class="intro">
+      <h1>{t.hero.title}</h1>
+      <p class="lead">{t.hero.lead}</p>
+    </div>
+    <ToolMaker t={t} lang={lang} />
+    <p class="note">{t.hero.note}</p>
+  </div>
+</section>
+
+<Split title={h.aiTitle} lead={h.aiLead} ticks>
+  <a slot="links" class="more" href={path(lang, "ai")}>{h.aiMore}</a>
+  <ServiceList t={t} lang={lang} />
+  <div slot="after" class="example"><Demo t={t} kind="automation" /></div>
+</Split>
+
+<section class="section dark">
+  <div class="wrap">
+    <div class="stack calc-head">
+      <h2>{h.calcTitle}</h2>
+      <p class="lead">{h.calcLead}</p>
+    </div>
+    <Calculator t={t} lang={lang} />
+  </div>
+</section>
+
+<Split title={h.proofTitle} lead={h.proofLead} tone="steel">
+  <Fragment slot="links">
+    <a class="more" href={path(lang, "flexor")}>{h.proofMore}</a>
+    <a class="more" href={path(lang, "apps")}>{h.appsMore}</a>
+  </Fragment>
+  <Shots app={APPS.flexor} lang={lang} />
+</Split>
+
+<Split title={h.devTitle} lead={h.devLead} ticks>
+  <Fragment slot="links">
+    <a class="more" href={path(lang, "development")}>{t.labels.development}</a>
+    <a class="more" href={path(lang, "pricing")}>{t.labels.pricing}</a>
+  </Fragment>
+  <PriceScale t={t} lang={lang} />
+</Split>
+
+<Split title={h.guidesTitle} flush><GuideList lang={lang} /></Split>
+
+<style>
+  .hero { padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(3rem, 5vw, 4.5rem); }
+  .intro { display: grid; gap: 1.25rem 4rem; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  @media (min-width: 60rem) { .intro { grid-template-columns: 7fr 5fr; align-items: end; } }
+  h1 { max-width: 15ch; }
+  .note { margin-top: 2.25rem; max-width: 44rem; color: var(--fg-2); }
+  .calc-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+</style>

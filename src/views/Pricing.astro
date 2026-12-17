@@ -1,0 +1,47 @@
+---
+import PageHead from "../components/PageHead.astro";
+import PriceScale from "../components/PriceScale.astro";
+import Faq from "../components/Faq.astro";
+import { path } from "../lib/site.js";
+const { t, lang, id } = Astro.props;
+const p = t.pricing;
+---
+<PageHead {...{ t, lang, id }} title={p.title} lead={p.lead} />
+<div class="wrap"><PriceScale t={t} lang={lang} /></div>
+<section class="section packs">
+  <div class="wrap">
+    <ul class="packages">
+      {p.packages.map((pkg) => (
+        <li class:list={{ featured: pkg.featured }}>
+          <h2>{pkg.name}</h2>
+          <p class="muted">{pkg.audience}</p>
+          <p class="price num">{pkg.price}</p>
+          <p><span class="muted">{p.time}</span> {pkg.time}</p>
+          <ul class="dash">{pkg.features.map((feature) => <li>{feature}</li>)}</ul>
+          <a class="button" href={path(lang, "contact")}>{p.pick}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<section class="section dark">
+  <div class="wrap pair">
+    <div class="stack"><h2>{p.aiTitle}</h2><p class="lead">{p.aiText}</p><a class="more" href={path(lang, "ai")}>{t.labels.ai}</a></div>
+    <div class="stack"><h2>{p.includedTitle}</h2><ul class="dash inc">{p.included.map((item) => <li>{item}</li>)}</ul></div>
+  </div>
+</section>
+<Faq t={t} items={p.faq} />
+
+<style>
+  .packs { padding-top: clamp(3rem, 6vw, 5rem); }
+  .packages { display: grid; gap: 3.5rem clamp(2rem, 4vw, 4rem); }
+  .packages > li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; border-top: 2px solid var(--fg); padding-top: 1.25rem; }
+  .packages > .featured { border-top: 12px solid var(--yellow); padding-top: calc(1.25rem - 10px); }
+  .packages h2 { font-size: 1.6rem; }
+  .price { font-size: clamp(1.75rem, 2.6vw, 2.2rem); font-weight: 720; font-stretch: 82%; letter-spacing: -0.02em; white-space: nowrap; margin-top: 0.75rem; }
+  .packages .dash { margin-block: 1rem 1.5rem; }
+  .packages .button { margin-top: auto; }
+  @media (min-width: 60rem) { .packages { grid-template-columns: repeat(3, 1fr); } }
+  .inc { width: 100%; }
+  @media (min-width: 30rem) { .inc { columns: 2; } .inc li { break-inside: avoid; } }
+</style>

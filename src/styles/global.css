@@ -1,0 +1,162 @@
+/* Archivo cut down to the letters, weights (400 to 800) and widths (72 to 100 %) this site uses */
+@font-face {
+  font-family: "Archivo Variable"; font-weight: 400 800; font-stretch: 72% 100%; font-display: swap;
+  src: url("../assets/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013, U+2014, U+2018-201E, U+2026, U+20AC;
+}
+@font-face {
+  font-family: "Archivo Variable"; font-weight: 400 800; font-stretch: 72% 100%; font-display: swap;
+  src: url("../assets/fonts/archivo-slovak.woff2") format("woff2");
+  unicode-range: U+010C-010F, U+0139-013A, U+013D-013E, U+0147-0148, U+0154-0155, U+0160-0161, U+0164-0165, U+017D-017E;
+}
+/* Arial resized to Archivo's proportions, so text doesn't jump when the font arrives */
+@font-face {
+  font-family: "Archivo Fallback"; font-weight: 100 500; src: local("Arial");
+  size-adjust: 97.9%; ascent-override: 89.7%; descent-override: 21.5%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback"; font-weight: 501 900; src: local("Arial Bold");
+  size-adjust: 92.6%; ascent-override: 94.8%; descent-override: 22.7%; line-gap-override: 0%;
+}
+
+:root {
+  /* A carpenter's folding rule: yellow lacquer, black ticks, red tens */
+  --yellow: #ffcb05;
+  --ink: #15181a;
+  --ink-2: #4b5358;
+  --red: #c8201a;
+  --steel: #edf0f1;
+  --line: #cfd5d8;
+  --white: #fff;
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(4.5rem, 9vw, 8rem);
+  --radius: 4px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --tick: 8px;
+  color-scheme: light;
+}
+
+/* Surfaces. Each one sets every colour used on it and paints itself. */
+:root, .section { --bg: var(--white); --fg: var(--ink); --fg-2: var(--ink-2); --edge: var(--line); --accent: var(--red); }
+.yellow { --bg: var(--yellow); --fg: var(--ink); --fg-2: #38331b; --edge: rgb(21 24 26 / 0.3); --accent: var(--red); }
+.steel { --bg: var(--steel); --fg: var(--ink); --fg-2: var(--ink-2); --edge: #bcc5c9; --accent: var(--red); }
+.dark { --bg: var(--ink); --fg: var(--white); --fg-2: #b4bdc2; --edge: #3b4348; --accent: var(--yellow); }
+body, .section, .yellow, .steel, .dark { background: var(--bg); color: var(--fg); }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font: 400 1.0625rem/1.6 "Archivo Variable", "Archivo Fallback", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3 { line-height: 1.08; letter-spacing: -0.022em; font-weight: 680; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 4.6vw, 4rem); font-stretch: 94%; }
+h2 { font-size: clamp(1.85rem, 3.4vw, 2.9rem); font-stretch: 94%; }
+h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
+p, li, dd { text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; height: auto; }
+ul, ol, dl, dd { padding: 0; list-style: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+::placeholder { color: #5b6469; opacity: 1; }
+::selection { background: var(--ink); color: var(--yellow); }
+main:focus { outline: none; }
+
+.wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section); }
+.flush { padding-top: 0; }
+
+.lead { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--fg-2); max-width: 38rem; }
+.muted { color: var(--fg-2); }
+.num { font-variant-numeric: tabular-nums; }
+.stack { display: grid; gap: 1.25rem; align-content: start; justify-items: start; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+@media (min-width: 60rem) {
+  .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .split > .stack:first-child { position: sticky; top: 7rem; align-self: start; }
+}
+.pair { display: grid; gap: 3.5rem clamp(3rem, 7vw, 7rem); }
+@media (min-width: 56rem) { .pair { grid-template-columns: 1fr 1fr; } }
+.example { margin-top: clamp(3rem, 6vw, 5rem); }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem; padding: 0.6rem 1.35rem;
+  background: var(--ink); color: var(--white);
+  border: 0; border-radius: var(--radius);
+  font-weight: 600; line-height: 1.2; text-decoration: none;
+  transition: background 0.18s, color 0.18s, translate 0.18s var(--ease);
+}
+.button:hover { background: #33393d; }
+.button:active { translate: 0 1px; }
+.button.large { min-height: 3.5rem; font-size: 1.15rem; }
+.dark .button { background: var(--yellow); color: var(--ink); }
+.dark .button:hover { background: var(--white); }
+.more { font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; display: inline-block; padding-block: 0.35rem; }
+.more:hover { text-decoration-color: currentColor; }
+
+/* Ruler edge. Drawn with gradients: 8px ticks, taller every fifth and tenth. */
+.ticks {
+  height: 1.5rem;
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px calc(var(--tick) * 10)) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px calc(var(--tick) * 5)) 0 0 / 100% 66% no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px var(--tick)) 0 0 / 100% 38% no-repeat;
+}
+.section-ticks { height: 0.8rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); color: var(--fg); transform-origin: left; }
+
+.rows > li { border-top: 1px solid var(--edge); padding-block: 1.5rem; }
+.rows > li:last-child { border-bottom: 1px solid var(--edge); }
+.rows a { display: grid; gap: 0.4rem; text-decoration: none; }
+.rows a:hover :is(h2, h3) { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.specs > div { display: flex; justify-content: space-between; gap: 1.25rem; padding-block: 0.6rem; border-bottom: 1px solid var(--edge); }
+.specs dd { font-weight: 600; text-align: right; }
+.grid2 { display: grid; gap: 2rem clamp(2rem, 4vw, 4rem); }
+@media (min-width: 44rem) { .grid2 { grid-template-columns: 1fr 1fr; } }
+.grid2 h3, .steps h3 { margin-bottom: 0.4rem; }
+
+.dash > li { position: relative; padding: 0.55rem 0 0.55rem 2rem; }
+.dash > li::before { content: ""; position: absolute; left: 0; top: 1.3rem; width: 1.15rem; height: 2px; background: var(--accent); }
+
+/* Motion. Content is always visible without it; scroll effects need no JavaScript. */
+@keyframes measure { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes settle { from { translate: 0 2.5rem; } to { translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .section-ticks { animation: measure linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .settle { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* Guide articles */
+.prose { max-width: 44rem; }
+.prose > * + * { margin-top: 1.15rem; }
+.prose h2 { font-size: 1.6rem; margin-top: 2.75rem; }
+.prose ul, .prose ol { padding-left: 1.35rem; }
+.prose ul { list-style: square; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.45rem; }
+.prose li::marker { color: var(--accent); font-weight: 600; }
+.prose > p:first-child { font-size: 1.2rem; line-height: 1.5; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid var(--edge); }
+th { font-weight: 600; }
+thead th { border-bottom: 2px solid var(--fg); }
+.scroll-x { overflow-x: auto; }
+.scroll-x table { min-width: 34rem; }

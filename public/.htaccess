@@ -1,0 +1,19 @@
+ErrorDocument 404 /404.html
+
+# One address for everything: https://www.maradlo.sk
+# The host's proxy handles https and reports it in X-Forwarded-Proto. Test for "http", not for
+# "anything but https": if the header ever goes missing, the second form redirects forever.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^maradlo\.sk [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Proto} =http [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?maradlo\.sk [NC]
+  RewriteRule ^ https://www.maradlo.sk%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# These file names contain a hash of their content, so browsers can keep them for good
+<IfModule mod_headers.c>
+  <FilesMatch "\.[\w-]{8}\.(css|js|woff2|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

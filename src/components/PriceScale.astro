@@ -1,0 +1,51 @@
+---
+import { euro } from "../lib/euro.js";
+// The three packages drawn on one shared rule, 0 to 20 000 €.
+const { t, lang } = Astro.props;
+const MAX = 20000;
+const pct = (value) => `${(value / MAX) * 100}%`;
+const format = new Intl.NumberFormat(lang);
+// A name goes inside a wide bar, otherwise to the side with more room
+const place = (from, to) => {
+  if (to - from > MAX * 0.4) return `left:${pct(from)}`;
+  return MAX - to > from ? `left:${pct(to)}` : `right:${pct(MAX - from)}`;
+};
+const lanes = t.pricing.packages.map((pkg) => ({ ...pkg, open: !pkg.to, to: pkg.to ?? MAX }));
+---
+<figure class="scale" role="img" aria-label={t.pricing.scaleLabel}>
+  {lanes.map(({ name, from, to, open, featured }) => (
+    <div class="lane">
+      <div class:list={["bar", { open, featured }]} style={`margin-left:${pct(from)};width:${pct(to - from)}`}></div>
+      <span class="name" style={place(from, to)}>{name}</span>
+    </div>
+  ))}
+  <div class="axis"></div>
+  <div class="labels num">{[0, 5000, 10000, 15000, MAX].map((n) => <span style={`left:${pct(n)}`}>{(n === MAX ? euro(lang) : format).format(n)}</span>)}</div>
+</figure>
+
+<style>
+  .scale { width: 100%; }
+  .lane { position: relative; height: 2.9rem; display: flex; align-items: center; }
+  .bar { height: 2.2rem; background: var(--ink); border-radius: 2px; transform-origin: left; }
+  .bar.featured { background: var(--yellow); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .bar.open { mask: linear-gradient(90deg, #000 45%, transparent); }
+  .name { position: absolute; padding-inline: 0.7rem; font-weight: 600; white-space: nowrap; }
+  .axis {
+    height: 1.4rem; margin-top: 0.4rem; border-top: 2px solid;
+    background:
+      repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 25%) 0 0 / 100% 100% no-repeat,
+      repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 5%) 0 0 / 100% 55% no-repeat;
+    box-shadow: inset -1.5px 0 var(--ink);
+  }
+  .labels { position: relative; height: 1.8rem; font-size: 0.95rem; }
+  .labels span { position: absolute; translate: -50% 0; white-space: nowrap; }
+  .labels span:first-child { translate: 0; }
+  .labels span:last-child { translate: -100% 0; }
+  @media (max-width: 34rem) { .labels span:nth-child(even) { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .bar { animation: grow linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; }
+      @keyframes grow { from { scale: 0 1; } }
+    }
+  }
+</style>

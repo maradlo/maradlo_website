@@ -1,0 +1,11 @@
+---
+import PageHead from "../components/PageHead.astro";
+import GuideList from "../components/GuideList.astro";
+const { t, lang, id } = Astro.props;
+---
+<PageHead {...{ t, lang, id }} title={t.guidesPage.title} lead={t.guidesPage.lead} />
+<div class="wrap list"><GuideList lang={lang} /></div>
+
+<style>
+  .list { padding-bottom: var(--section); }
+</style>

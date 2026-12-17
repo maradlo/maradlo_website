@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Cta from "../components/Cta.astro";
+import Home from "../views/Home.astro";
+import Ai from "../views/Ai.astro";
+import Service from "../views/Service.astro";
+import Development from "../views/Development.astro";
+import Apps from "../views/Apps.astro";
+import App from "../views/App.astro";
+import Pricing from "../views/Pricing.astro";
+import Guides from "../views/Guides.astro";
+import Guide from "../views/Guide.astro";
+import About from "../views/About.astro";
+import Contact from "../views/Contact.astro";
+import { CONTENT, LANGS, ROUTES } from "../lib/site.js";
+import { getPage, getSchema } from "../lib/pages.js";
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => Object.keys(ROUTES).map((id) => ({
+    params: { path: ROUTES[id][lang] || undefined },
+    props: { lang, id },
+  })));
+}
+
+const views = { home: Home, ai: Ai, development: Development, apps: Apps, pricing: Pricing, guides: Guides, about: About, contact: Contact };
+const childViews = { ai: Service, apps: App, guides: Guide };
+const { lang, id } = Astro.props;
+const { parent, tone } = ROUTES[id];
+const View = parent ? childViews[parent] : views[id];
+const shared = { t: CONTENT[lang], lang, id };
+const { title, description } = getPage(lang, id);
+---
+<Base {...shared} title={title} description={description} schema={getSchema(lang, id)} tone={tone}>
+  <View {...shared} />
+  {id !== "contact" && <Cta {...shared} />}
+</Base>

@@ -1,0 +1,57 @@
+---
+// The mark: a four-segment folding rule that stands as an M.
+// Each segment hangs on the end of the previous one, so animating `rotate` really folds it.
+const { big = false } = Astro.props;
+const L = 22.09;
+const marks = Array.from({ length: 9 }, (_, i) => ({ x: 2.2 + i * 2.2, h: i % 4 === 1 ? 2.4 : 1.4 }));
+---
+<svg class:list={["logo", { big }]} viewBox="0 0 130 32" aria-hidden="true" data-play={big || undefined}>
+  <defs>
+    <g id={big ? "seg-big" : "seg"}>
+      <rect x="-2.7" y="-2.7" width={L + 5.4} height="5.4" rx="2.7" fill="currentColor" />
+      {big && marks.map((m) => <rect x={m.x} y="-2.7" width="0.3" height={m.h} fill="var(--bg)" />)}
+    </g>
+  </defs>
+  <g transform="translate(5 27)">
+    <g class="seg s1"><use href={big ? "#seg-big" : "#seg"} />
+      <g transform={`translate(${L} 0)`}><g class="seg s2"><use href={big ? "#seg-big" : "#seg"} />
+        <g transform={`translate(${L} 0)`}><g class="seg s3"><use href={big ? "#seg-big" : "#seg"} />
+          <g transform={`translate(${L} 0)`}><g class="seg s4"><use href={big ? "#seg-big" : "#seg"} /></g></g>
+          <circle class="rivet" cx={L} r="1.05" />
+        </g></g>
+        <circle class="rivet" cx={L} r="1.05" />
+      </g></g>
+      <circle class="rivet" cx={L} r="1.05" />
+    </g>
+  </g>
+  <text class="word" x="32.5" y="29.6" textLength="95" lengthAdjust="spacingAndGlyphs" fill="currentColor">aradlo</text>
+</svg>
+
+<style>
+  .logo { height: 1.9rem; width: auto; overflow: visible; }
+  .logo.big { width: 100%; height: auto; }
+  .rivet { fill: var(--bg); }
+  .s1 { rotate: -84.8deg; }
+  .s2 { rotate: 150.75deg; }
+  .s3 { rotate: -131.9deg; }
+  .s4 { rotate: 150.75deg; }
+  .word { font-size: 36px; font-weight: 700; line-height: 1; }
+
+  @keyframes unfold { 45% { rotate: 0deg; } }
+  @keyframes lie { 45% { rotate: -8deg; } }
+  @keyframes fold { from { rotate: 0deg; } }
+  @keyframes appear { from { opacity: 0; translate: 6px 0; } }
+  @keyframes hide { 20%, 75% { opacity: 0; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(a:hover) > .logo:not(.big) .seg { animation: unfold 0.9s cubic-bezier(0.6, 0, 0.2, 1); }
+    :global(a:hover) > .logo:not(.big) .s1 { animation-name: lie; }
+    :global(a:hover) > .logo:not(.big) .word { animation: hide 0.9s; }
+  }
+  /* The footer sign starts as a straight rule and folds into the M when scrolled into view */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .big .seg { animation: fold 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0.25s both paused; }
+    .big .word { animation: appear 0.6s var(--ease) 1.3s both paused; }
+    .big.play .seg, .big.play .word { animation-play-state: running; }
+  }
+</style>

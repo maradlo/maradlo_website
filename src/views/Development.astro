@@ -1,0 +1,37 @@
+---
+import PageHead from "../components/PageHead.astro";
+import Split from "../components/Split.astro";
+import PriceScale from "../components/PriceScale.astro";
+import Steps from "../components/Steps.astro";
+import Faq from "../components/Faq.astro";
+import { path } from "../lib/site.js";
+const { t, lang, id } = Astro.props;
+const p = t.development;
+---
+<PageHead {...{ t, lang, id }} title={p.title} lead={p.lead}>
+  <a class="button" href={path(lang, "contact")}>{t.consult}</a>
+</PageHead>
+<section class="section steel">
+  <div class="wrap">
+    <h2 class="title">{p.servicesTitle}</h2>
+    <ul class="services">
+      {p.services.map((service) => <li><h3>{service.title}</h3><p class="muted">{service.text}</p><p class="tech">{service.stack}</p></li>)}
+    </ul>
+  </div>
+</section>
+<section class="section"><div class="wrap"><Steps title={p.stepsTitle} steps={p.steps} /></div></section>
+<Split title={t.pricing.title} lead={t.pricing.lead} flush>
+  <a slot="links" class="more" href={path(lang, "pricing")}>{t.labels.pricing}</a>
+  <PriceScale t={t} lang={lang} />
+</Split>
+<Faq t={t} items={p.faq} />
+
+<style>
+  .title { margin-bottom: 2.5rem; }
+  .services { display: grid; gap: 2.5rem clamp(2rem, 4vw, 4rem); }
+  .services li { display: grid; gap: 0.5rem; align-content: start; border-top: 2px solid var(--fg); padding-top: 1.1rem; }
+  .services h3 { font-size: 1.45rem; }
+  .tech { font-weight: 600; }
+  @media (min-width: 44rem) { .services { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 66rem) { .services { grid-template-columns: repeat(3, 1fr); } }
+</style>

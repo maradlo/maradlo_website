@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { CONTENT, path } from "../lib/site.js";
+const t = CONTENT.sk;
+const shared = { t, lang: "sk", id: "home" };
+---
+<Base {...shared} title={`${t.notFound.title} | Maradlo`} description={t.notFound.text} tone="yellow" noindex>
+  <PageHead {...shared} title={t.notFound.title} lead={`${t.notFound.text} / ${CONTENT.en.notFound.text}`}>
+    <a class="button" href={path("sk", "home")}>{t.notFound.back}</a>
+  </PageHead>
+</Base>

@@ -1,0 +1,29 @@
+---
+import PageHead from "../components/PageHead.astro";
+import Split from "../components/Split.astro";
+import ServiceList from "../components/ServiceList.astro";
+import Steps from "../components/Steps.astro";
+import Demo from "../components/Demo.astro";
+import Faq from "../components/Faq.astro";
+import { path } from "../lib/site.js";
+const { t, lang, id } = Astro.props;
+const p = t.ai;
+---
+<PageHead {...{ t, lang, id }} title={p.title} lead={p.lead}>
+  <a class="button" href={path(lang, "contact")}>{t.consult}</a>
+</PageHead>
+<Split title={p.servicesTitle} tone="steel"><ServiceList t={t} lang={lang} /></Split>
+<section class="section">
+  <div class="wrap">
+    <Steps title={p.stepsTitle} lead={p.stepsLead} steps={p.steps} />
+    <div class="example"><Demo t={t} kind="consulting" /></div>
+  </div>
+</section>
+<Split title={p.dataTitle} tone="dark">
+  <ul class="dash data">{p.data.map((item) => <li>{item}</li>)}</ul>
+</Split>
+<Faq t={t} items={p.faq} />
+
+<style>
+  .data { font-size: 1.2rem; line-height: 1.5; max-width: 42rem; }
+</style>

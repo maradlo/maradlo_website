@@ -1,0 +1,67 @@
+---
+import Logo from "./Logo.astro";
+import { path, LANGS, NAV, ROUTES } from "../lib/site.js";
+const { t, lang, id } = Astro.props;
+---
+<header class="top">
+  <div class="wrap bar">
+    <a href={path(lang, "home")} aria-label={`Maradlo, ${t.labels.home}`} class="brand"><Logo /></a>
+    <nav aria-label={t.mainNav} class="desktop">
+      {NAV.filter((item) => item !== "contact").map((item) => (
+        <a href={path(lang, item)} aria-current={id === item ? "page" : ROUTES[id].parent === item ? "true" : undefined}>{t.labels[item]}</a>
+      ))}
+    </nav>
+    <div class="side">
+      <div class="langs">
+        {LANGS.map((code) => (
+          <a href={path(code, id)} lang={code} hreflang={code} aria-current={code === lang ? "true" : undefined}>{code.toUpperCase()}</a>
+        ))}
+      </div>
+      <a class="button small" href={path(lang, "contact")}>{t.labels.contact}</a>
+      <button class="burger" type="button" popovertarget="menu">{t.menu}</button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<div id="menu" popover class="yellow">
+  <div class="wrap bar">
+    <Logo />
+    <button class="burger" type="button" popovertarget="menu" popovertargetaction="hide">{t.close}</button>
+  </div>
+  <nav class="wrap" aria-label={t.menu}>
+    {NAV.map((item) => <a href={path(lang, item)}>{t.labels[item]}</a>)}
+  </nav>
+</div>
+
+<style>
+  .top { position: sticky; top: 0; z-index: 10; background: var(--bg); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.75rem; }
+  .brand { padding-block: 0.4rem; }
+  .desktop { display: none; gap: 0.35rem; }
+  .desktop a { padding: 0.6rem 0.7rem; font-size: 1rem; font-weight: 500; text-decoration: none; white-space: nowrap; border-radius: var(--radius); }
+  .desktop a:hover, .desktop a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+  .side { display: flex; align-items: center; gap: 1rem; }
+  .langs { display: flex; }
+  .langs a { padding: 0.6rem 0.45rem; font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+  .langs a:not([aria-current]) { color: var(--fg-2); font-weight: 400; }
+  .langs a:hover { text-decoration: underline; }
+  .small { min-height: 2.6rem; display: none; }
+  .burger { min-height: 2.75rem; padding: 0 1rem; background: none; border: 1.5px solid currentColor; border-radius: var(--radius); font-weight: 600; }
+  @media (min-width: 30rem) { .small { display: inline-flex; } }
+  @media (min-width: 70rem) { .desktop { display: flex; } .burger { display: none; } }
+
+  /* Reading progress as a rule being pulled out */
+  .progress { position: absolute; inset: 100% 0 auto; height: 3px; background: var(--red); transform-origin: left; scale: 0 1; }
+  @supports (animation-timeline: scroll()) {
+    .progress { animation: pull linear both; animation-timeline: scroll(root); }
+    @keyframes pull { to { scale: 1 1; } }
+  }
+
+  #menu { inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; }
+  #menu nav { display: grid; padding-top: 1rem; }
+  #menu nav a { font-size: clamp(1.9rem, 9vw, 2.6rem); font-weight: 680; font-stretch: 90%; line-height: 1.15; letter-spacing: -0.02em; text-decoration: none; padding-block: 0.55rem; border-top: 1px solid var(--edge); }
+  #menu { transition: translate 0.35s var(--ease), overlay 0.35s allow-discrete, display 0.35s allow-discrete; translate: 0 -100%; }
+  #menu:popover-open { translate: 0 0; }
+  @starting-style { #menu:popover-open { translate: 0 -100%; } }
+</style>

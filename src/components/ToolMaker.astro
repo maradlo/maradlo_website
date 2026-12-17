@@ -1,0 +1,124 @@
+---
+// Hero: any Slovak verb becomes a tool (fakturovať -> fakturovadlo) and gets measured.
+import { path } from "../lib/site.js";
+const { t, lang } = Astro.props;
+const h = t.hero;
+const first = h.chips[0];
+const stem = first.verb.slice(0, -1);
+---
+<tool-maker>
+  <div class="stage" style={`--n:${stem.length + 3}`}>
+    <p class="word" aria-hidden="true"><span class="stem">{stem}</span><span class="tail">ť</span><span class="dlo"><i>d</i><i>l</i><i>o</i></span></p>
+    <div class="rule" aria-hidden="true">
+      <div class="ticks"></div>
+      <ol>{Array.from({ length: 18 }, (_, i) => <li>{(i + 1) * 10}</li>)}</ol>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="ask">
+      <p id="ask" class="label">{h.ask}</p>
+      <div class="chips" role="group" aria-labelledby="ask">
+        {h.chips.map((chip, i) => <button type="button" data-verb={chip.verb} data-gloss={chip.gloss} aria-pressed={i === 0 ? "true" : "false"}>{chip.label}</button>)}
+      </div>
+      {h.placeholder && (
+        <form novalidate>
+          <input name="verb" aria-labelledby="ask" placeholder={h.placeholder} autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="18" />
+          <button type="submit">{h.make}</button>
+          <p class="hint" role="status" data-invalid={h.invalid}></p>
+        </form>
+      )}
+    </div>
+    <div class="want">
+      <a class="button large" href={path(lang, "contact")}><span>{h.want}&nbsp;<b aria-live="polite">{stem}dlo</b></span></a>
+      {first.gloss && <p class="gloss">{stem}dlo: {first.gloss}</p>}
+    </div>
+  </div>
+</tool-maker>
+
+<style>
+  tool-maker { display: block; container-type: inline-size; }
+  .stage { --size: calc(min(16rem, 100cqi / max(var(--n), 10) / 0.385) * var(--fit, 1)); overflow: clip; overflow-clip-margin: 1rem; }
+  .word {
+    width: max-content; font-size: var(--size); line-height: 1; padding-block: 0.04em 0.09em;
+    font-weight: 800; font-stretch: 72%; letter-spacing: -0.025em; white-space: nowrap; user-select: none;
+  }
+  .word span, .word i { display: inline-block; font-style: normal; }
+  .tail { position: absolute; transform-origin: 20% 90%; opacity: 0; }
+  .dlo { color: var(--red); }
+  .rule { width: 100%; transition: clip-path 0.7s var(--ease); clip-path: inset(0 calc(100% - var(--w, 100%)) 0 0); }
+  .rule .ticks { height: 2.1rem; border-top: 2px solid; }
+  .rule ol { display: flex; font-size: 0.95rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .rule li { flex: 0 0 calc(var(--tick) * 10); text-align: right; padding-right: 0.3rem; }
+  .rule li:nth-child(5n) { color: #a81510; }
+
+  .controls { display: grid; gap: 1.5rem 3rem; margin-top: clamp(1rem, 2.5vw, 1.75rem); }
+  @media (min-width: 60rem) { .controls { grid-template-columns: 1fr auto; align-items: end; } }
+  .label { font-weight: 600; margin-bottom: 0.6rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chips button, form button { min-height: 2.75rem; padding: 0 1rem; background: none; border: 1.5px solid var(--ink); border-radius: var(--radius); font-weight: 500; transition: background 0.15s, color 0.15s; }
+  .chips button:hover, form button:hover { background: rgb(21 24 26 / 0.1); }
+  .chips button[aria-pressed="true"] { background: var(--ink); color: var(--yellow); }
+  form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  input { flex: 1 1 12rem; max-width: 19rem; min-height: 2.75rem; padding: 0 0.9rem; background: var(--white); border: 1.5px solid var(--ink); border-radius: var(--radius); }
+  .hint { flex-basis: 100%; font-weight: 500; }
+  .hint:empty { display: none; }
+  .want .button { max-width: 100%; }
+  .want b { color: var(--yellow); font-weight: 600; overflow-wrap: anywhere; }
+  .gloss { margin-top: 0.5rem; }
+</style>
+
+<script>
+  customElements.define("tool-maker", class extends HTMLElement {
+    connectedCallback() {
+      const $ = (selector) => this.querySelector(selector);
+      const stage = $(".stage"), word = $(".word"), stem = $(".stem"), tail = $(".tail"), rule = $(".rule");
+      const letters = [...this.querySelectorAll(".dlo i")];
+      const chips = [...this.querySelectorAll("[data-verb]")];
+      const form = $("form");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const build = (verb, gloss) => {
+        const base = verb.slice(0, -1);
+        stem.textContent = base;
+        stage.style.setProperty("--n", base.length + 3);
+        stage.style.setProperty("--fit", 1);
+        stage.style.setProperty("--fit", Math.min(1, stage.clientWidth / word.offsetWidth)); // wide letters such as m
+        $(".want b").textContent = `${base}dlo`;
+        if (gloss) $(".gloss").textContent = `${base}dlo: ${gloss}`;
+        $(".want a").search = new URLSearchParams({ dlo: `${base}dlo` });
+        chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.verb === verb)));
+        if (still) return;
+
+        // The infinitive ending drops off, the tool ending clicks into place.
+        word.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+        const hold = 650;
+        tail.animate([
+          { opacity: 1, transform: "none", offset: 0 },
+          { opacity: 1, transform: "none", offset: 0.55, easing: "cubic-bezier(.5,0,.9,.4)" },
+          { opacity: 0, transform: "translateY(55%) rotate(38deg)", offset: 1 },
+        ], { duration: hold * 1.7 });
+        letters.forEach((letter, i) => letter.animate([
+          { transform: "translateY(-115%)", opacity: 0 },
+          { transform: "translateY(6%)", opacity: 1, offset: 0.7 },
+          { transform: "none", opacity: 1 },
+        ], { duration: 420, delay: hold + i * 90, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
+      };
+
+      chips.forEach((chip) => chip.addEventListener("click", () => {
+        if (form) { form.verb.value = ""; $(".hint").textContent = ""; }
+        build(chip.dataset.verb, chip.dataset.gloss);
+      }));
+
+      form?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const verb = form.verb.value.trim().toLocaleLowerCase("sk").replace(/\s+(sa|si)$/, "");
+        const valid = /^\p{L}{2,}[ťt]$/u.test(verb);
+        $(".hint").textContent = valid ? "" : $(".hint").dataset.invalid;
+        if (valid) build(verb);
+      });
+
+      new ResizeObserver(() => rule.style.setProperty("--w", `${word.offsetWidth}px`)).observe(word);
+      document.fonts.ready.then(() => build(chips[0].dataset.verb, chips[0].dataset.gloss));
+    }
+  });
+</script>
